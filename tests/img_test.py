@@ -5,7 +5,7 @@ import io
 import PIL.Image
 import pytest
 
-from dancebooks.img import Geometry, TiledGeometry, TurboJpeg
+from dancebooks.img import Geometry, Matrix, TiledGeometry, TurboJpeg
 
 
 def test_geometry_parse():
@@ -29,6 +29,36 @@ def test_geometry_align():
 	assert Geometry(500, 401, 900, 900).align(image, mcu) == Geometry(500, 401, 496, 368)
 	# region larger than the image is clipped
 	assert Geometry(2000, 401).align(image, mcu) == Geometry(1003, 401, 0, 192)
+
+
+def test_matrix():
+	scale = Matrix(scale_x=2, scale_y=3)
+	shift = Matrix(translate_x=10, translate_y=20)
+	assert Matrix() * scale == scale
+	assert scale * shift == Matrix(2, 0, 0, 3, 10, 20)
+	# the shift applied first gets scaled too
+	assert shift * scale == Matrix(2, 0, 0, 3, 20, 60)
+	# rotating by 90° twice flips both axes
+	rotate = Matrix(0, 1, -1, 0, 0, 0)
+	assert rotate * rotate == Matrix(-1, 0, 0, -1, 0, 0)
+	assert (scale * shift).is_upright()
+	assert not rotate.is_upright()
+	assert not Matrix(scale_x=-1).is_upright()
+	assert str(Matrix(4158, 0, 0, 5315, -79, -57)) == "[4158 0 0 5315 -79 -57]"
+
+
+def test_matrix_get_visible_region():
+	box = (0, 0, 4000, 5200)
+	# image overflowing the box, as painted by PyFPDF 1.7
+	assert Matrix(4158, 0, 0, 5315, -79, -57).get_visible_region(box, 4158, 5315) == Geometry(4000, 5200, 79, 58)
+	# the same at 300 dpi, i. e. 0.24 user space units per pixel
+	assert Matrix(997.92, 0, 0, 1275.6, -18.96, -13.68).get_visible_region((0, 0, 960, 1248), 4158, 5315) == Geometry(4000, 5200, 79, 58)
+	assert Matrix(4000, 0, 0, 5200, 0, 0).get_visible_region(box, 4000, 5200) is None
+	with pytest.raises(ValueError):
+		# image not covering the box
+		Matrix(3000, 0, 0, 5200, 0, 0).get_visible_region(box, 3000, 5200)
+	with pytest.raises(ValueError):
+		Matrix(0, 5200, -4000, 0, 4000, 0).get_visible_region(box, 5200, 4000)
 
 def test_tiled_geometry_from_image_size():
 	tiled = TiledGeometry(1000, 600, tile_size=256)

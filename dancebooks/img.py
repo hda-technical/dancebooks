@@ -3,6 +3,7 @@ import ctypes.util
 import dataclasses
 import math
 import re
+import typing
 
 import click
 
@@ -153,6 +154,94 @@ class TiledGeometry(Geometry):
 			x=x,
 			y=y,
 		)
+
+
+@dataclasses.dataclass(frozen=True)
+class Matrix:
+	"""
+	Affine transformation matrix, spelled the PDF way: [a b c d e f],
+	mapping (x, y) to (a * x + c * y + e, b * x + d * y + f).
+
+	Defaults to the identity transformation.
+	"""
+
+	scale_x: float = 1
+	shear_y: float = 0
+	shear_x: float = 0
+	scale_y: float = 1
+	translate_x: float = 0
+	translate_y: float = 0
+
+	def __mul__(self, other: Matrix) -> Matrix:
+		"""
+		Concatenate transformations, self being applied first.
+		"""
+		return Matrix(
+			scale_x=self.scale_x * other.scale_x + self.shear_y * other.shear_x,
+			shear_y=self.scale_x * other.shear_y + self.shear_y * other.scale_y,
+			shear_x=self.shear_x * other.scale_x + self.scale_y * other.shear_x,
+			scale_y=self.shear_x * other.shear_y + self.scale_y * other.scale_y,
+			translate_x=self.translate_x * other.scale_x + self.translate_y * other.shear_x + other.translate_x,
+			translate_y=self.translate_x * other.shear_y + self.translate_y * other.scale_y + other.translate_y,
+		)
+
+	def __str__(self) -> str:
+		return f"[{' '.join(f'{v:g}' for v in dataclasses.astuple(self))}]"
+
+	def is_upright(self) -> bool:
+		"""
+		Neither rotated, nor skewed, nor flipped: just scaled and translated.
+		"""
+		return (
+			self.shear_x == 0 and
+			self.shear_y == 0 and
+			self.scale_x > 0 and
+			self.scale_y > 0
+		)
+
+	def get_visible_region(
+		self,
+		box: typing.Sequence[float],
+		width: int,
+		height: int,
+	) -> Geometry | None:
+		"""
+		Get the region of the image (of the given pixel size) painted by this matrix,
+		which is visible within the box (left, bottom, right, top),
+		or None if the image fills the box exactly.
+
+		Raises ValueError if the image is not upright or does not cover the whole box.
+		"""
+		if not self.is_upright():
+			raise ValueError(f"Only upright images are supported, got matrix {self}")
+		left, bottom, right, top = box
+		# the image is painted onto the unit square, hence these are its edges within the box
+		image_left = self.translate_x
+		image_bottom = self.translate_y
+		image_right = self.translate_x + self.scale_x
+		image_top = self.translate_y + self.scale_y
+		# pixels per user space unit
+		density_x = width / self.scale_x
+		density_y = height / self.scale_y
+		# image margins outside the box (left, top, right, bottom), in pixels
+		margins = (
+			(left - image_left) * density_x,
+			(image_top - top) * density_y,
+			(image_right - right) * density_x,
+			(bottom - image_bottom) * density_y,
+		)
+		TOLERANCE = 0.5
+		if min(margins) < -TOLERANCE:
+			raise ValueError(
+				f"Image is expected to cover the whole box, got margins of {', '.join(f'{m:.1f}' for m in margins)} pixels"
+			)
+		x = max(round(margins[0]), 0)
+		y = max(round(margins[1]), 0)
+		region_width = min(round((right - left) * density_x), width - x)
+		region_height = min(round((top - bottom) * density_y), height - y)
+		if (region_width, region_height) == (width, height):
+			return None
+		return Geometry(region_width, region_height, x, y)
 
 
 class _TJTransform(ctypes.Structure):

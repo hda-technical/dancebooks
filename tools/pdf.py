@@ -20,7 +20,7 @@ import pypdf
 
 from dancebooks import utils
 from dancebooks.config import config
-from dancebooks.img import Geometry, TurboJpeg
+from dancebooks.img import Geometry, Matrix, TurboJpeg
 
 
 def is_path_valid(path):
@@ -46,15 +46,24 @@ def crop_jpeg_image(
 	with open(img.filename, "rb") as fobj:
 		data: bytes = fobj.read()
 
+	cropped, region = crop_jpeg_data(data, output=output)
+	if cropped is None:
+		# nothing to crop, pass the source file through
+		return (img.filename, region)
+	return (io.BytesIO(cropped), region)
+
+
+def crop_jpeg_data(data: bytes, *, output: Geometry) -> tuple[bytes | None, Geometry]:
+	"""
+	Losslessly crop given jpeg data (see crop_jpeg_image).
+
+	Returns (cropped data, or None if there is nothing to crop, cropped region) tuple.
+	"""
 	image, mcu = TurboJpeg().decode_header(data)
 	region = output.align(image, mcu)
 	if region.size == image.size:
-		# nothing to crop, pass the source file through
-		return (img.filename, region)
-
-	cropped: bytes = TurboJpeg().crop(data, region)
-
-	return (io.BytesIO(cropped), region)
+		return (None, region)
+	return (TurboJpeg().crop(data, region), region)
 
 
 @click.group()
@@ -190,14 +199,18 @@ def optimize(path: pathlib.Path) -> None:
 			xobjects = list(_iter_xobject_images(resources, contents, reader))
 		if len(xobjects) != 1:
 			raise click.ClickException(f"Exactly one image per page is expected, got {len(xobjects)} images at page {idx}")
-		xobject = xobjects[0]
+		xobject, ctm = xobjects[0]
+		try:
+			region = ctm.get_visible_region(page.cropbox, xobject["/Width"], xobject["/Height"])
+		except ValueError as ex:
+			raise click.ClickException(f"{ex} at page {idx}")
 		image = _Image.from_settings(xobject, xobject.get_data)
 		if not image.jpeg:
 			raise click.ClickException(f"Only jpeg images are supported, got {image.filters} at page {idx}")
 		# these would be lost upon re-assembling
 		if (key := next((k for k in ("/Decode", "/SMask", "/Mask") if k in xobject), None)) is not None:
 			raise click.ClickException(f"Images with {key} are not supported, got one at page {idx}")
-		images.append(image)
+		images.append((image, region))
 
 	with tempfile.TemporaryDirectory(prefix=f"optimize.", dir=path.parent) as tmp:
 		tmp_dir = pathlib.Path(tmp)
@@ -205,9 +218,16 @@ def optimize(path: pathlib.Path) -> None:
 		# DCTDecode-encoded data is written as is, without transcoding,
 		# each image is written in a single call, which matters a lot on WSL-mounted Windows drives
 		paths = []
-		for idx, image in enumerate(images, start=1):
+		for idx, (image, region) in enumerate(images, start=1):
+			data = image.get_data()
+			if region is not None:
+				# cropping before JPEGmini run saves its effort
+				cropped, aligned = crop_jpeg_data(data, output=region)
+				if cropped is not None:
+					print(f"Page {idx}: cropping image to the visible region {region} -> {aligned}")
+					data = cropped
 			p = tmp_dir / f"page-{idx:04}.jpg"
-			p.write_bytes(image.get_data())
+			p.write_bytes(data)
 			paths.append(p)
 
 		# checking every image is slow, hence a few random ones are checked
@@ -315,10 +335,12 @@ def _iter_xobject_images(
 	resources: pypdf.generic.PdfObject,
 	contents: pypdf.generic.ContentStream,
 	pdf: pypdf.PdfReader,
+	*,
+	ctm: Matrix = Matrix(),
 	depth: int = 0,
-) -> typing.Iterator[pypdf.generic.StreamObject]:
+) -> typing.Iterator[tuple[pypdf.generic.StreamObject, Matrix]]:
 	"""
-	Iterate over image XObjects painted by the content stream,
+	Iterate over image XObjects painted by the content stream, along with their transformation matrices,
 	descending into form XObjects, as some scans wrap page images into these.
 
 	Resources might list images painted elsewhere, e. g. PyFPDF 1.7 shares them between all pages.
@@ -327,23 +349,30 @@ def _iter_xobject_images(
 	if depth > MAX_DEPTH:
 		return
 	resources = resources.get_object()
-	# unlike get(), indexing resolves indirect objects
-	xobjects = resources["/XObject"] if "/XObject" in resources else {}
+	stack: list[Matrix] = []
 	for operands, operator in contents.operations:
-		if operator != b"Do" or (xobject := xobjects.get(operands[0])) is None:
-			continue
-		xobject = xobject.get_object()
-		subtype = xobject.get("/Subtype")
-		if subtype == "/Image":
-			yield xobject
-		elif subtype == "/Form":
-			# forms lacking resources inherit the enclosing ones
-			yield from _iter_xobject_images(
-				xobject.get("/Resources", resources),
-				pypdf.generic.ContentStream(xobject, pdf),
-				pdf,
-				depth + 1,
-			)
+		match operator:
+			case b"q":
+				stack.append(ctm)
+			case b"Q":
+				ctm = stack.pop()
+			case b"cm":
+				ctm = Matrix(*map(float, operands)) * ctm
+			case b"Do":
+				# unlike get(), indexing resolves indirect objects
+				xobject = resources["/XObject"][operands[0]]
+				match xobject["/Subtype"]:
+					case "/Image":
+						yield (xobject, ctm)
+					case "/Form":
+						# forms lacking resources inherit the enclosing ones
+						yield from _iter_xobject_images(
+							xobject.get("/Resources", resources),
+							pypdf.generic.ContentStream(xobject, pdf),
+							pdf,
+							ctm=Matrix(*map(float, xobject.get("/Matrix", []))) * ctm,
+							depth=depth + 1,
+						)
 
 
 def _find_image(page: pypdf.PageObject) -> _Image | None:
@@ -353,7 +382,7 @@ def _find_image(page: pypdf.PageObject) -> _Image | None:
 
 	# inherited resources are copied into the page by pypdf
 	resources = page.get("/Resources", pypdf.generic.DictionaryObject())
-	for xobject in _iter_xobject_images(resources, contents, page.pdf):
+	for xobject, _ in _iter_xobject_images(resources, contents, page.pdf):
 		# pypdf leaves DCTDecode-encoded data intact
 		return _Image.from_settings(xobject, xobject.get_data)
 
