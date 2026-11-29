@@ -184,7 +184,10 @@ def optimize(path: pathlib.Path) -> None:
 	# check everything beforehand, as JPEGmini run takes quite a while
 	images = []
 	for idx, page in enumerate(reader.pages, start=1):
-		xobjects = list(_iter_xobject_images(page.get("/Resources")))
+		xobjects = []
+		if (contents := page.get_contents()) is not None:
+			resources = page.get("/Resources", pypdf.generic.DictionaryObject())
+			xobjects = list(_iter_xobject_images(resources, contents, reader))
 		if len(xobjects) != 1:
 			raise click.ClickException(f"Exactly one image per page is expected, got {len(xobjects)} images at page {idx}")
 		xobject = xobjects[0]
@@ -308,46 +311,54 @@ def _is_jpegmini_optimized(data: bytes) -> bool:
 	return data.find(b"Optimized by JPEGmini") != -1
 
 
-def _iter_xobject_images(resources, depth: int = 0) -> typing.Iterator[pypdf.generic.StreamObject]:
+def _iter_xobject_images(
+	resources: pypdf.generic.PdfObject,
+	contents: pypdf.generic.ContentStream,
+	pdf: pypdf.PdfReader,
+	depth: int = 0,
+) -> typing.Iterator[pypdf.generic.StreamObject]:
 	"""
-	Iterate over image XObjects in the given resources,
+	Iterate over image XObjects painted by the content stream,
 	descending into form XObjects, as some scans wrap page images into these.
-	Images of the given resources go first, images of the forms follow.
+
+	Resources might list images painted elsewhere, e. g. PyFPDF 1.7 shares them between all pages.
 	"""
 	MAX_DEPTH = 3
-	if resources is None or depth > MAX_DEPTH:
+	if depth > MAX_DEPTH:
 		return
-	xobjects = resources.get_object().get("/XObject")
-	if xobjects is None:
-		return
-	forms = []
-	for xobject in xobjects.get_object().values():
+	resources = resources.get_object()
+	# unlike get(), indexing resolves indirect objects
+	xobjects = resources["/XObject"] if "/XObject" in resources else {}
+	for operands, operator in contents.operations:
+		if operator != b"Do" or (xobject := xobjects.get(operands[0])) is None:
+			continue
 		xobject = xobject.get_object()
 		subtype = xobject.get("/Subtype")
 		if subtype == "/Image":
 			yield xobject
 		elif subtype == "/Form":
-			forms.append(xobject)
-	for form in forms:
-		yield from _iter_xobject_images(form.get("/Resources"), depth + 1)
-
-
-def _find_xobject_image(resources) -> _Image | None:
-	xobject = next(_iter_xobject_images(resources), None)
-	if xobject is None:
-		return None
-	# pypdf leaves DCTDecode-encoded data intact
-	return _Image.from_settings(xobject, xobject.get_data)
+			# forms lacking resources inherit the enclosing ones
+			yield from _iter_xobject_images(
+				xobject.get("/Resources", resources),
+				pypdf.generic.ContentStream(xobject, pdf),
+				pdf,
+				depth + 1,
+			)
 
 
 def _find_image(page: pypdf.PageObject) -> _Image | None:
+	contents = page.get_contents()
+	if contents is None:
+		return None
+
 	# inherited resources are copied into the page by pypdf
-	if (image := _find_xobject_image(page.get("/Resources"))) is not None:
-		return image
+	resources = page.get("/Resources", pypdf.generic.DictionaryObject())
+	for xobject in _iter_xobject_images(resources, contents, page.pdf):
+		# pypdf leaves DCTDecode-encoded data intact
+		return _Image.from_settings(xobject, xobject.get_data)
 
 	# some scans embed images right into the page content stream (BI ... ID ... EI)
-	contents = page.get_contents()
-	for operands, operator in (contents.operations if contents is not None else []):
+	for operands, operator in contents.operations:
 		if operator == b"INLINE IMAGE":
 			data = operands["data"]
 			return _Image.from_settings(operands["settings"], lambda: data)
