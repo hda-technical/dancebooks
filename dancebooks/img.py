@@ -208,9 +208,11 @@ class Matrix:
 		"""
 		Get the region of the image (of the given pixel size) painted by this matrix,
 		which is visible within the box (left, bottom, right, top),
-		or None if the image fills the box exactly.
+		or None if the whole image is visible.
 
-		Raises ValueError if the image is not upright or does not cover the whole box.
+		Box margins around the image are not a part of the image, hence are ignored.
+
+		Raises ValueError if the image is not upright or is not visible at all.
 		"""
 		if not self.is_upright():
 			raise ValueError(f"Only upright images are supported, got matrix {self}")
@@ -223,22 +225,20 @@ class Matrix:
 		# pixels per user space unit
 		density_x = width / self.scale_x
 		density_y = height / self.scale_y
-		# image margins outside the box (left, top, right, bottom), in pixels
+		# image margins outside the box (left, top, right, bottom) in pixels, negative ones being box margins
 		margins = (
 			(left - image_left) * density_x,
 			(image_top - top) * density_y,
 			(image_right - right) * density_x,
 			(bottom - image_bottom) * density_y,
 		)
-		TOLERANCE = 0.5
-		if min(margins) < -TOLERANCE:
+		x, y, right_margin, bottom_margin = (max(round(m), 0) for m in margins)
+		region_width = width - x - right_margin
+		region_height = height - y - bottom_margin
+		if region_width <= 0 or region_height <= 0:
 			raise ValueError(
-				f"Image is expected to cover the whole box, got margins of {', '.join(f'{m:.1f}' for m in margins)} pixels"
+				f"Image is expected to be visible, got margins of {', '.join(f'{m:.1f}' for m in margins)} pixels"
 			)
-		x = max(round(margins[0]), 0)
-		y = max(round(margins[1]), 0)
-		region_width = min(round((right - left) * density_x), width - x)
-		region_height = min(round((top - bottom) * density_y), height - y)
 		if (region_width, region_height) == (width, height):
 			return None
 		return Geometry(region_width, region_height, x, y)

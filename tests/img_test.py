@@ -54,9 +54,13 @@ def test_matrix_get_visible_region():
 	# the same at 300 dpi, i. e. 0.24 user space units per pixel
 	assert Matrix(997.92, 0, 0, 1275.6, -18.96, -13.68).get_visible_region((0, 0, 960, 1248), 4158, 5315) == Geometry(4000, 5200, 79, 58)
 	assert Matrix(4000, 0, 0, 5200, 0, 0).get_visible_region(box, 4000, 5200) is None
+	# box margins around the image are ignored
+	assert Matrix(3000, 0, 0, 5000, 500, 100).get_visible_region(box, 3000, 5000) is None
+	assert Matrix(3000, 0, 0, 5400, 500, -100).get_visible_region(box, 3000, 5400) == Geometry(3000, 5200, 0, 100)
+	assert Matrix(4400, 0, 0, 5000, -200, 100).get_visible_region(box, 4400, 5000) == Geometry(4000, 5000, 200, 0)
 	with pytest.raises(ValueError):
-		# image not covering the box
-		Matrix(3000, 0, 0, 5200, 0, 0).get_visible_region(box, 3000, 5200)
+		# image outside the box
+		Matrix(3000, 0, 0, 5200, 4000, 0).get_visible_region(box, 3000, 5200)
 	with pytest.raises(ValueError):
 		Matrix(0, 5200, -4000, 0, 4000, 0).get_visible_region(box, 5200, 4000)
 

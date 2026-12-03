@@ -183,6 +183,7 @@ def _extract(path: pathlib.Path, output_dir: pathlib.Path) -> list[pathlib.Path]
 	"""
 	Extract jpeg images (exactly one per page) from pdf file into output_dir,
 	cropping them losslessly to the visible region of the page.
+	Page margins around the images are lost.
 
 	Returns paths of the extracted images, in page order.
 	"""
@@ -240,6 +241,7 @@ def extract(path: pathlib.Path, output_dir: pathlib.Path) -> None:
 	"""
 	Extract jpeg images (exactly one per page) from pdf file at PATH,
 	cropping them losslessly to the visible region of the page.
+	Page margins around the images are lost.
 
 	Images are written to output dir as page-NNNN.jpg, overwriting existing ones.
 	"""
