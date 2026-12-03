@@ -5,6 +5,7 @@ import dataclasses
 import functools
 import io
 import logging
+import math
 import pathlib
 import random
 import statistics
@@ -66,6 +67,32 @@ def crop_jpeg_data(data: bytes, *, output: Geometry) -> tuple[bytes | None, Geom
 	return (TurboJpeg().crop(data, region), region)
 
 
+# pdf user space units per inch
+POINTS_PER_INCH = 72
+
+
+def _print_page_info(
+	idx: int,
+	source: object,
+	*,
+	image: Geometry,
+	region: Geometry | None,
+	page_size: tuple[float, float],
+	dpi: tuple[float, float],
+) -> None:
+	"""
+	Print size of the page image, its region shown on the page (if cropped),
+	page size (in inches) and image resolution.
+	"""
+	shown = f" -> {region}" if region is not None else ""
+	x_dpi, y_dpi = (f"{d:.0f}" for d in dpi)
+	resolution = x_dpi if x_dpi == y_dpi else f"{x_dpi}x{y_dpi}"
+	print(
+		f"Page {idx}: {source} ({image}){shown}, "
+		f"{page_size[0]:.2f}x{page_size[1]:.2f} in at {resolution} dpi"
+	)
+
+
 @click.group()
 def main():
 	pass
@@ -98,22 +125,27 @@ def _assemble(
 
 		data: str | io.BytesIO
 		image: Geometry
+		region: Geometry | None
 		page_size: tuple[int, int]
 		if output_size is None:
-			data, image = img.filename, Geometry(*img.size, 0, 0)
+			data, image, region = img.filename, Geometry(*img.size, 0, 0), None
 			page_size = img.size
 		else:
 			data, image = crop_jpeg_image(img, output=output_size)
+			region = image
 			page_size = output_size.size
 
 		# center the image on the page (matters when the image is smaller than the page)
 		x: float = (page_size[0] - image.width) / 2
 		y: float = (page_size[1] - image.height) / 2
 
-		print(
-			f"Page {idx + 1}: {path} ({Geometry(*img.size)}) -> {image}, "
-			f"{page_size[0] / x_dpi:.2f}x{page_size[1] / y_dpi:.2f} in "
-			f"at {x_dpi}x{y_dpi} dpi"
+		_print_page_info(
+			idx + 1,
+			path,
+			image=Geometry(*img.size),
+			region=region,
+			page_size=(page_size[0] / x_dpi, page_size[1] / y_dpi),
+			dpi=(x_dpi, y_dpi),
 		)
 		pdf.add_page(
 			format=(page_size[0] / x_dpi, page_size[1] / y_dpi)
@@ -179,6 +211,36 @@ def assemble(output_size: Geometry | None) -> None:
 		print("No pages to merge")
 
 
+def _list_page_images(page: pypdf.PageObject) -> list[tuple[pypdf.generic.StreamObject, Matrix]]:
+	"""
+	List image XObjects painted on the page, along with their transformation matrices.
+	"""
+	if (contents := page.get_contents()) is None:
+		return []
+	# inherited resources are copied into the page by pypdf
+	resources = page.get("/Resources", pypdf.generic.DictionaryObject())
+	return list(_iter_xobject_images(resources, contents, page.pdf))
+
+
+def _get_page_size(page: pypdf.PageObject) -> tuple[float, float]:
+	"""
+	Visible page size, in inches.
+	"""
+	box = page.cropbox
+	return (float(box.width) / POINTS_PER_INCH, float(box.height) / POINTS_PER_INCH)
+
+
+def _get_resolution(ctm: Matrix, image: Geometry) -> tuple[float, float]:
+	"""
+	Resolution of the image painted by the matrix, in dots per inch along the image axes.
+	"""
+	# the image is painted onto the unit square, hence its axes are mapped to the matrix rows
+	return (
+		image.width / math.hypot(ctm.scale_x, ctm.shear_y) * POINTS_PER_INCH,
+		image.height / math.hypot(ctm.shear_x, ctm.scale_y) * POINTS_PER_INCH,
+	)
+
+
 def _extract(path: pathlib.Path, output_dir: pathlib.Path) -> list[pathlib.Path]:
 	"""
 	Extract jpeg images (exactly one per page) from pdf file into output_dir,
@@ -192,15 +254,13 @@ def _extract(path: pathlib.Path, output_dir: pathlib.Path) -> list[pathlib.Path]
 	# check everything beforehand, so that nothing is written for unsupported files
 	images = []
 	for idx, page in enumerate(reader.pages, start=1):
-		xobjects = []
-		if (contents := page.get_contents()) is not None:
-			resources = page.get("/Resources", pypdf.generic.DictionaryObject())
-			xobjects = list(_iter_xobject_images(resources, contents, reader))
+		xobjects = _list_page_images(page)
 		if len(xobjects) != 1:
 			raise click.ClickException(f"Exactly one image per page is expected, got {len(xobjects)} images at page {idx}")
 		xobject, ctm = xobjects[0]
+		size = Geometry(xobject["/Width"], xobject["/Height"])
 		try:
-			region = ctm.get_visible_region(page.cropbox, xobject["/Width"], xobject["/Height"])
+			region = ctm.get_visible_region(page.cropbox, size.width, size.height)
 		except ValueError as ex:
 			raise click.ClickException(f"{ex} at page {idx}")
 		image = _Image.from_settings(xobject, xobject.get_data)
@@ -209,20 +269,22 @@ def _extract(path: pathlib.Path, output_dir: pathlib.Path) -> list[pathlib.Path]
 		# these would be lost upon extraction
 		if (key := next((k for k in ("/Decode", "/SMask", "/Mask") if k in xobject), None)) is not None:
 			raise click.ClickException(f"Images with {key} are not supported, got one at page {idx}")
-		images.append((image, region))
+		images.append((image, size, region, _get_page_size(page), _get_resolution(ctm, size)))
 
 	print(f"Extracting images from {path} into {output_dir}")
 	# DCTDecode-encoded data is written as is, without transcoding,
 	# each image is written in a single call, which matters a lot on WSL-mounted Windows drives
 	paths = []
-	for idx, (image, region) in enumerate(images, start=1):
+	for idx, (image, size, region, page_size, dpi) in enumerate(images, start=1):
 		data = image.get_data()
 		if region is not None:
-			cropped, aligned = crop_jpeg_data(data, output=region)
-			if cropped is not None:
-				print(f"Page {idx}: cropping image to the visible region {region} -> {aligned}")
+			cropped, region = crop_jpeg_data(data, output=region)
+			if cropped is None:
+				region = None
+			else:
 				data = cropped
 		p = output_dir / f"page-{idx:04}.jpg"
+		_print_page_info(idx, p, image=size, region=region, page_size=page_size, dpi=dpi)
 		p.write_bytes(data)
 		paths.append(p)
 	return paths
@@ -247,6 +309,35 @@ def extract(path: pathlib.Path, output_dir: pathlib.Path) -> None:
 	"""
 	paths = _extract(path, output_dir)
 	print(f"Extracted {len(paths)} images")
+
+
+@main.command()
+@click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=pathlib.Path))
+def info(path: pathlib.Path) -> None:
+	"""
+	Print size and resolution of images painted on every page of pdf file at PATH.
+	"""
+	reader = pypdf.PdfReader(path)
+	for idx, page in enumerate(reader.pages, start=1):
+		xobjects = _list_page_images(page)
+		if not xobjects:
+			print(f"Page {idx}: no images")
+		for xobject, ctm in xobjects:
+			size = Geometry(xobject["/Width"], xobject["/Height"])
+			try:
+				region = ctm.get_visible_region(page.cropbox, size.width, size.height)
+			except ValueError as ex:
+				_log(f"Page {idx}: {ex}")
+				region = None
+			filters = _Image.from_settings(xobject, xobject.get_data).filters
+			_print_page_info(
+				idx,
+				", ".join(f.removeprefix("/") for f in filters) or "uncompressed",
+				image=size,
+				region=region,
+				page_size=_get_page_size(page),
+				dpi=_get_resolution(ctm, size),
+			)
 
 
 @main.command()

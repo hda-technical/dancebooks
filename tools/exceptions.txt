@@ -106,8 +106,6 @@ Library/Short descriptions/19th century/Joseph Binns Hart/[1831, en] Joseph Binn
 
 # Нужно запрашивать мастер-сканы у Goucher College
 Library/19th century/Allen Dodworth/[1857, us] Allen Dodworth, F. B. Helmsmuller - Dodworth's Lancers.pdf
-Library/19th century/Sequences/[1894, us] Laurence de Garmo Brookes, Eduard Holst - The Washington Two Step.pdf
-Library/19th century/Sequences/[1895, us] Robert Metcalfe - Dorado paso.pdf
 
 Library/19th century/Allen Dodworth/[184-, us] Allen Dodworth - Amilie Quadrilles, number 1.pdf
 Library/Short descriptions/19th century/Louis-Antoine Jullien/[1843, en] Louis-Antoine Jullien - The Original Polka (Goucher 06th copy).pdf
