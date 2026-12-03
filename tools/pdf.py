@@ -179,18 +179,16 @@ def assemble(output_size: Geometry | None) -> None:
 		print("No pages to merge")
 
 
-@main.command()
-@click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=pathlib.Path))
-def optimize(path: pathlib.Path) -> None:
+def _extract(path: pathlib.Path, output_dir: pathlib.Path) -> list[pathlib.Path]:
 	"""
-	Re-assemble pdf file made of jpeg images (one per page) with images optimized via JPEGmini.
+	Extract jpeg images (exactly one per page) from pdf file into output_dir,
+	cropping them losslessly to the visible region of the page.
 
-	The result is saved next to the source file overwriting it.
+	Returns paths of the extracted images, in page order.
 	"""
-	original_size = path.stat().st_size
 	reader = pypdf.PdfReader(path)
 
-	# check everything beforehand, as JPEGmini run takes quite a while
+	# check everything beforehand, so that nothing is written for unsupported files
 	images = []
 	for idx, page in enumerate(reader.pages, start=1):
 		xobjects = []
@@ -207,28 +205,60 @@ def optimize(path: pathlib.Path) -> None:
 		image = _Image.from_settings(xobject, xobject.get_data)
 		if not image.jpeg:
 			raise click.ClickException(f"Only jpeg images are supported, got {image.filters} at page {idx}")
-		# these would be lost upon re-assembling
+		# these would be lost upon extraction
 		if (key := next((k for k in ("/Decode", "/SMask", "/Mask") if k in xobject), None)) is not None:
 			raise click.ClickException(f"Images with {key} are not supported, got one at page {idx}")
 		images.append((image, region))
 
-	with tempfile.TemporaryDirectory(prefix=f"optimize.", dir=path.parent) as tmp:
+	print(f"Extracting images from {path} into {output_dir}")
+	# DCTDecode-encoded data is written as is, without transcoding,
+	# each image is written in a single call, which matters a lot on WSL-mounted Windows drives
+	paths = []
+	for idx, (image, region) in enumerate(images, start=1):
+		data = image.get_data()
+		if region is not None:
+			cropped, aligned = crop_jpeg_data(data, output=region)
+			if cropped is not None:
+				print(f"Page {idx}: cropping image to the visible region {region} -> {aligned}")
+				data = cropped
+		p = output_dir / f"page-{idx:04}.jpg"
+		p.write_bytes(data)
+		paths.append(p)
+	return paths
+
+
+@main.command()
+@click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=pathlib.Path))
+@click.option(
+	"--output-dir",
+	type=click.Path(exists=True, file_okay=False, writable=True, path_type=pathlib.Path),
+	default=pathlib.Path("."),
+	show_default=True,
+	help="Directory to write images to",
+)
+def extract(path: pathlib.Path, output_dir: pathlib.Path) -> None:
+	"""
+	Extract jpeg images (exactly one per page) from pdf file at PATH,
+	cropping them losslessly to the visible region of the page.
+
+	Images are written to output dir as page-NNNN.jpg, overwriting existing ones.
+	"""
+	paths = _extract(path, output_dir)
+	print(f"Extracted {len(paths)} images")
+
+
+@main.command()
+@click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=pathlib.Path))
+def optimize(path: pathlib.Path) -> None:
+	"""
+	Re-assemble pdf file made of jpeg images (one per page) with images optimized via JPEGmini.
+
+	The result is saved next to the source file overwriting it.
+	"""
+	original_size = path.stat().st_size
+	with tempfile.TemporaryDirectory(prefix="optimize.", dir=path.parent) as tmp:
 		tmp_dir = pathlib.Path(tmp)
-		print(f"Extracting images from {path} into {tmp_dir}")
-		# DCTDecode-encoded data is written as is, without transcoding,
-		# each image is written in a single call, which matters a lot on WSL-mounted Windows drives
-		paths = []
-		for idx, (image, region) in enumerate(images, start=1):
-			data = image.get_data()
-			if region is not None:
-				# cropping before JPEGmini run saves its effort
-				cropped, aligned = crop_jpeg_data(data, output=region)
-				if cropped is not None:
-					print(f"Page {idx}: cropping image to the visible region {region} -> {aligned}")
-					data = cropped
-			p = tmp_dir / f"page-{idx:04}.jpg"
-			p.write_bytes(data)
-			paths.append(p)
+		paths = _extract(path, tmp_dir)
 
 		# checking every image is slow, hence a few random ones are checked
 		SAMPLE_SIZE = 5
