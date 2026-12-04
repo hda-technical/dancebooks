@@ -19,6 +19,10 @@ import iiif
 import iip
 
 
+# Existing regular file passed via command line
+Filename = click.Path(exists=True, dir_okay=False)
+
+
 def support_page_ranges():
 	"""
 	Adds `--page`, `--from` and `--to` options (all 1-based) to a command.
@@ -515,6 +519,17 @@ def uk_bl_manuscript(id):
 
 
 @main.command()
+@click.option("--id", help="Id of the manifest to be downloaded (e. g. `a923c450-9f96-41e8-b296-d4f55f104fd4`, find manifest request to get it)", required=True)
+@support_page_ranges()
+def uk_glasgow(id, from_page, to_page):
+	"""
+	book from digitalresearchcollections.glasgow.ac.uk
+	"""
+	import uk
+	uk.get_glasgow(id=id, from_page=from_page, to_page=to_page)
+
+
+@main.command()
 @click.option("--id", help="Image id of the painting to be downloaded(e. g. `js-108-jan_steen-the_fair_at_warmond_files`)", required=True)
 def leidenCollection(id):
 	"""
@@ -668,7 +683,7 @@ def us_duke(id):
 @click.option("--id", help="Id of the book to be downloaded (e. g. `wu.89005529961`)", required=True)
 @click.option("--from", "from_page", help="First page to be downloaded", type=int, default=1)
 @click.option("--to", "to_page", help="Last page to be downloaded (defaults to the last page of the book)", type=int, default=None)
-@click.option("--har", help="HAR file with requests to babel.hathitrust.org saved by the browser", type=click.Path(exists=True, dir_okay=False), required=True)
+@click.option("--har", help="HAR file with requests to babel.hathitrust.org saved by the browser", type=Filename, required=True)
 def us_hathitrust(id, from_page, to_page, har):
 	"""
 	book from www.hathitrust.org

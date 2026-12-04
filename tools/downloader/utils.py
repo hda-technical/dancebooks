@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import io
+import re
 import shutil
 import time
 import urllib.parse
@@ -343,8 +344,14 @@ def cleanup_filename(bad_name: int | str):
 		.replace('\\', '_')\
 
 
+UUID_REGEXP = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.IGNORECASE)
+
+
 def make_output_folder(downloader, book_id: int | str):
 	clean_book_id = cleanup_filename(book_id)
+	# Shorten UUIDs to their first component
+	if UUID_REGEXP.fullmatch(clean_book_id):
+		clean_book_id = clean_book_id[:8]
 	folder_name = f"{downloader}_{clean_book_id}"
 	os.makedirs(folder_name, exist_ok=True)
 	return folder_name

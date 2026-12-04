@@ -43,7 +43,7 @@ def get_rovereto(*, id):
 	# Join them into single line before parsing.
 	manifest = json.loads(manifest_text.replace("\r\n", ""))
 	
-	output_folder = utils.make_output_folder("rovereto", id[0:8])
+	output_folder = utils.make_output_folder("rovereto", id)
 	iiif.download_book_fast_v2(manifest, output_folder)
 
 

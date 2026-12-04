@@ -75,7 +75,7 @@ def _calvados_metadata_url(ark_name, uuid):
 
 def get_calvados(id):
 	ark_name, uuid = id.split('/')
-	output_folder = utils.make_output_folder("calvados", uuid[:8])
+	output_folder = utils.make_output_folder("calvados", uuid)
 	metadata_url = _calvados_metadata_url(ark_name, uuid)
 	metadata = utils.get_json(metadata_url)
 	print(f"Downloading initial metadata from {metadata_url}")
@@ -154,7 +154,7 @@ def get_retronews(*, id, page):
 	}
 	print("Got token")
 
-	output_folder = utils.make_output_folder("retronews", id[0:8])
+	output_folder = utils.make_output_folder("retronews", id)
 	output_filename = utils.make_output_filename(output_folder, page=page, extension="jpg")
 
 	# The last path component is the zoom level, which is ignored by the backend
