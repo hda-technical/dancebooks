@@ -149,7 +149,6 @@ _This table is intended to be accurate, yet sometimes it is slightly outdated._
 | 1806 | Joseph Koslovsky | Recueil choisi d'airs Russes, Francais, Italiens et de plusieurs Polonoises, Waltzers, Quadrilles et Ecossaises | | [RSL](https://search.rsl.ru/ru/record/01003329286) |
 | 1807 | Jean-Georges Noverre | Letters sur les arts imitateurs en général et sur la danse en particulier | `[4. Rothenfelser]` | |
 | 1808 | Goulding | 24 Country Dances for the Year 1808 | [ABC notation](http://www.village-music-project.org.uk/?page_id=827) | |
-| 1809 | Thomas Cahusac | 24 Country Dances for the Year 1809 | [ABC notation](http://www.village-music-project.org.uk/?page_id=815) | |
 | 181- | Алексей Дмитриевич Жилин | Journal de musique | | [NMB](https://yadi.sk/i/xmLK1Zhcqbjyu) |
 | 181- | Friedrich Weller | Neueste Berliner Lieblings-Tänze<br/>_Number 8 in series_ | `[Leaflets]`<br/>[[Weller, 1810–1820?]](https://bib.hda.org.ru/books/berliner_1810_no_07) | |
 | 1810 | Thomas Wilson | The Treasures of Terpsichore for 1810. Containing All the Most Fashionable English Country Dances for the Present Year, with Various Proper Figures Adapted to Each Dance, Being a Continuation to The Treasures of Terpsichore for 1809 | [[Cooper, #06]](https://www.regencydances.org/paper006.php) | [Google](https://books.google.com/books?id=P0H7GgAACAAJ) |
@@ -236,7 +235,6 @@ _This table is intended to be accurate, yet sometimes it is slightly outdated._
 | 1826–1827 | Mrs. Charles Wilson | The Wanstead Quadrilles, or Wilson's 2nd Set | [[Cooper, #06]](https://www.regencydances.org/paper006.php) | |
 | 1827 | J. P. Boulogne | The Ball-Room or the Juvenile Pupil's Assistant | `[Leaflets]`<br/>[Kickery](http://www.kickery.com/2016/03/sixdrilles-1.html) | |
 | 1827 | Jean Charles Louis Le Pitre | _Reissue, under alternative (**and unspecified**) title, of [[Pitre, 1819]](https://bib.hda.org.ru/books/lepitre_1819_lieblingsbuch)_ | `[Klemm #02]`<br/>`[Klemm #03]`<br/>`[Klemm #06]`<br/>`[Germanorum, 1914]` | |
-| 1827 | А. Верстовский (compiler)<br/>Венцель (publisher) | Музыкальный альбом, изданный А. Верстовским на 1828 год | | [RSL](https://search.rsl.ru/ru/record/01001957800) |
 | 1828 | Carl Friedrich Förster | Der Tanzlehrer oder Anweisung zur gründlichen Erlernung der Tanzkunst<br/>_Published in Breslau_ | [Advertisement](https://books.google.com/books?id=IssVAQAAIAAJ&pg=PA536) | |
 | 1828? | Thomas Wilson | _A Dramatic Piece, also a New Work on Dancing_<br/>_It is unclear if this work was ever published_ | [[Cooper, #06]](https://www.regencydances.org/paper006.php)<br/>[Advertisement](https://books.google.com/books?id=468CAAAAIAAJ&pg=PA756) | |
 | 1820–1830? | J. S. Pollock<br/>R. W. Evans | The Mid Lothians, a New Set of Quadrilles | | [NLS](https://search.nls.uk/permalink/44NLS_INST/j9lfge/alma9935983103804341) |
