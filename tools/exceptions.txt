@@ -167,3 +167,20 @@ Library/Short descriptions/19th century/Stephen Glover/[1845, us] Charles Coote,
 
 # Нужно починить детект оптимизированности
 Library/Short descriptions/19th century/[1821, fr] Fabre Poirier - Les soirées de carneval.pdf
+Library/Music/19th century/[1815, ru] J. Kapé - Ecossaises, quadrilles.pdf
+Library/Music/19th century/[1829, ru] Московский музыкальный журнал.pdf
+Library/Music/19th century/[1857, ru] E. Ressel - Cæcilien-Quadrille für Janitschar Musik.pdf
+Library/Periodical/19th century/[1895, ru] Фигуры котильона, number 44.pdf
+Library/Periodical/19th century/Terpsychora/[1821, pl] 02. Terpsychora.pdf
+Library/Periodical/19th century/Terpsychora/[1821, pl] 04. Terpsychora.pdf
+Library/Periodical/19th century/Terpsychora/[1821, pl] 05. Terpsychora (NLR copy).pdf
+Library/Periodical/19th century/Terpsychora/[1821, pl] 06. Terpsychora.pdf
+Library/Periodical/19th century/Terpsychora/[1821, pl] 07. Terpsychora.pdf
+Library/Periodical/19th century/Terpsychora/[1821, pl] 08. Terpsychora.pdf
+Library/Periodical/19th century/Terpsychora/[1821, pl] 09. Terpsychora (NLR copy).pdf
+Library/Periodical/19th century/Terpsychora/[1821, pl] 11. Terpsychora.pdf
+Library/Periodical/19th century/Terpsychora/[1821, pl] 13. Terpsychora.pdf
+Library/Periodical/19th century/Terpsychora/[1821, pl] 14. Terpsychora.pdf
+Library/Periodical/19th century/Terpsychora/[1821, pl] 16. Terpsychora.pdf
+Library/Periodical/19th century/Terpsychora/[1821, pl] 17. Terpsychora.pdf
+Library/Periodical/19th century/Terpsychora/[1821, pl] 18. Terpsychora.pdf
