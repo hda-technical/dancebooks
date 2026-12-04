@@ -11,7 +11,6 @@ _This table is intended to be accurate, yet sometimes it is slightly outdated._
 | 154- | Pierre Attaignant (publisher) | Premier livre de dances | `[LOST?]` | |
 | 1551 | Tielman Susato | Het derde musyck boexken or Dansereye | `[2. Rothenfelser]` | |
 | 1556 | B. de la Tour d'Albenas | Choreide, autrement louange de la bal | `[Nouveau manuel, 1857, #03]` | |
-| 1558 | Giovanni della Casa | Il Galateo<br/>_Book on etiquette_ | First issue in Italian | |
 | 1571 | Pierre Phalese | Liber primus Leviorum carminum | | |
 | 1578 | Giorgio Mainerio | Il primo libro de balli | | |
 | 1587 | Prospero Lutij | Opera bellissima nella quale si contengono molte partite et passeggi di gagliarda<br/>_Published in Perugia_ | [[Luti, 1589]](https://bib.hda.org.ru/books/luti_1589)<br/>`[Lehner, 1997]`<br/>`[LOST?]` | |
