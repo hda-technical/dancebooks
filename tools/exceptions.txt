@@ -106,7 +106,6 @@ Library/Short descriptions/19th century/Joseph Binns Hart/[1831, en] Joseph Binn
 
 # Нужно запрашивать мастер-сканы у Goucher College
 Library/19th century/Allen Dodworth/[1857, us] Allen Dodworth, F. B. Helmsmuller - Dodworth's Lancers.pdf
-
 Library/19th century/Allen Dodworth/[184-, us] Allen Dodworth - Amilie Quadrilles, number 1.pdf
 Library/Short descriptions/19th century/Louis-Antoine Jullien/[1843, en] Louis-Antoine Jullien - The Original Polka (Goucher 06th copy).pdf
 Library/Short descriptions/19th century/Louis-Antoine Jullien/[1843, en] Louis-Antoine Jullien - The Original Polka (Goucher 10th copy).pdf
@@ -164,23 +163,3 @@ Library/Short descriptions/Country dances/[1854, us] Hunter - Pop Goes the Wease
 # unc.edu - сломанные ссылки. То ли сайт умер, то ли что
 Library/Short descriptions/19th century/[1818, us] Francis Johnson - A Collection of New Cotillions Published by Setts.pdf
 Library/Short descriptions/19th century/Stephen Glover/[1845, us] Charles Coote, Stephen Glover - Les russes (UNC copy).pdf
-
-# Нужно починить детект оптимизированности
-Library/Short descriptions/19th century/[1821, fr] Fabre Poirier - Les soirées de carneval.pdf
-Library/Music/19th century/[1815, ru] J. Kapé - Ecossaises, quadrilles.pdf
-Library/Music/19th century/[1829, ru] Московский музыкальный журнал.pdf
-Library/Music/19th century/[1857, ru] E. Ressel - Cæcilien-Quadrille für Janitschar Musik.pdf
-Library/Periodical/19th century/[1895, ru] Фигуры котильона, number 44.pdf
-Library/Periodical/19th century/Terpsychora/[1821, pl] 02. Terpsychora.pdf
-Library/Periodical/19th century/Terpsychora/[1821, pl] 04. Terpsychora.pdf
-Library/Periodical/19th century/Terpsychora/[1821, pl] 05. Terpsychora (NLR copy).pdf
-Library/Periodical/19th century/Terpsychora/[1821, pl] 06. Terpsychora.pdf
-Library/Periodical/19th century/Terpsychora/[1821, pl] 07. Terpsychora.pdf
-Library/Periodical/19th century/Terpsychora/[1821, pl] 08. Terpsychora.pdf
-Library/Periodical/19th century/Terpsychora/[1821, pl] 09. Terpsychora (NLR copy).pdf
-Library/Periodical/19th century/Terpsychora/[1821, pl] 11. Terpsychora.pdf
-Library/Periodical/19th century/Terpsychora/[1821, pl] 13. Terpsychora.pdf
-Library/Periodical/19th century/Terpsychora/[1821, pl] 14. Terpsychora.pdf
-Library/Periodical/19th century/Terpsychora/[1821, pl] 16. Terpsychora.pdf
-Library/Periodical/19th century/Terpsychora/[1821, pl] 17. Terpsychora.pdf
-Library/Periodical/19th century/Terpsychora/[1821, pl] 18. Terpsychora.pdf

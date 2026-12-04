@@ -1,11 +1,13 @@
 import ctypes
 import ctypes.util
 import dataclasses
+import io
 import math
 import re
 import typing
 
 import click
+import PIL.Image
 
 
 @dataclasses.dataclass(frozen=True)
@@ -242,6 +244,34 @@ class Matrix:
 		if (region_width, region_height) == (width, height):
 			return None
 		return Geometry(region_width, region_height, x, y)
+
+
+# luminance quantization table of the JPEG standard (ITU-T T.81, Annex K) in natural order,
+# libjpeg-turbo uses it as is at quality 50
+_STD_LUMINANCE_TABLE = (
+	16, 11, 10, 16, 24, 40, 51, 61,
+	12, 12, 14, 19, 26, 58, 60, 55,
+	14, 13, 16, 24, 40, 57, 69, 56,
+	14, 17, 22, 29, 51, 87, 80, 62,
+	18, 22, 37, 56, 68, 109, 103, 77,
+	24, 35, 55, 64, 81, 104, 113, 92,
+	49, 64, 78, 87, 103, 121, 120, 101,
+	72, 92, 95, 98, 112, 100, 103, 99,
+)
+
+
+def estimate_jpeg_quality(data: bytes) -> float:
+	"""
+	Estimate libjpeg-turbo quality (0–100) of the jpeg image by its luminance quantization table.
+
+	Tables of other encoders are compared by their sum, hence the estimate is approximate for them.
+	"""
+	table = PIL.Image.open(io.BytesIO(data)).quantization[0]
+	# baseline jpeg clamps the entries to 255 at low quality
+	pairs = [(v, base) for v, base in zip(table, _STD_LUMINANCE_TABLE) if v < 255] or [(255, 1)]
+	# libjpeg-turbo scales the standard table by this percentage
+	scale = 100 * sum(v for v, _ in pairs) / sum(base for _, base in pairs)
+	return (200 - scale) / 2 if scale <= 100 else 5000 / scale
 
 
 class _TJTransform(ctypes.Structure):

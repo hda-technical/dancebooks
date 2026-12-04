@@ -5,7 +5,7 @@ import io
 import PIL.Image
 import pytest
 
-from dancebooks.img import Geometry, Matrix, TiledGeometry, TurboJpeg
+from dancebooks.img import Geometry, Matrix, TiledGeometry, TurboJpeg, estimate_jpeg_quality
 
 
 def test_geometry_parse():
@@ -80,6 +80,14 @@ def test_tiled_geometry_from_tiles_number():
 	assert tiled.trim
 	assert not tiled.reverse_axis_y
 	assert tiled.tile(3, 2) == Geometry(256, 256, 768, 512)
+
+
+@pytest.mark.parametrize("quality", [5, 10, 30, 55, 60, 75, 95])
+@pytest.mark.parametrize("mode", ["L", "RGB"])
+def test_estimate_jpeg_quality(quality, mode):
+	buf = io.BytesIO()
+	PIL.Image.radial_gradient("L").convert(mode).save(buf, "JPEG", quality=quality)
+	assert estimate_jpeg_quality(buf.getvalue()) == pytest.approx(quality, abs=0.5)
 
 
 @pytest.fixture(scope="module")

@@ -21,7 +21,7 @@ import pypdf
 
 from dancebooks import utils
 from dancebooks.config import config
-from dancebooks.img import Geometry, Matrix, TurboJpeg
+from dancebooks.img import Geometry, Matrix, TurboJpeg, estimate_jpeg_quality
 
 
 def is_path_valid(path):
@@ -358,10 +358,10 @@ def optimize(path: pathlib.Path) -> None:
 
 		def get_not_optimized() -> list[pathlib.Path]:
 			sample = random.sample(paths, min(SAMPLE_SIZE, len(paths)))
-			return sorted(p for p in sample if not _is_jpegmini_optimized(p.read_bytes()))
+			return sorted(p for p in sample if not _is_optimized(p.read_bytes()))
 
 		if not get_not_optimized():
-			raise click.ClickException(f"Images of {path} are optimized by JPEGmini already")
+			raise click.ClickException(f"Images of {path} are optimized already")
 
 		# guard against accidental key presses (and unfinished JPEGmini runs)
 		prompt = f"Optimize {len(paths)} images at {tmp_dir} via JPEGmini, then press any key to continue"
@@ -444,14 +444,22 @@ class _Image:
 		return self.colorspace is not None and _is_colored(self.colorspace)
 
 
-def _is_jpegmini_optimized(data: bytes) -> bool:
+# JPEGmini refuses images of lower quality (e. g. quality 55), its own output is rarely below this
+JPEGMINI_MIN_QUALITY = 60
+
+
+def _is_optimized(data: bytes) -> bool:
 	"""
-	Check if JPEGmini left its comment ("Optimized by JPEGmini {version}") in the jpeg headers.
+	Check if JPEGmini left its comment ("Optimized by JPEGmini {version}") in the jpeg headers,
+	or the image is saved at quality too low for JPEGmini to optimize it.
 
 	The whole image is searched, as it is cheap, whilst false match within
 	the entropy-coded data is practically impossible.
 	"""
-	return data.find(b"Optimized by JPEGmini") != -1
+	return (
+		b"Optimized by JPEGmini" in data or
+		round(estimate_jpeg_quality(data)) < JPEGMINI_MIN_QUALITY
+	)
 
 
 def _iter_xobject_images(
@@ -522,7 +530,7 @@ def _get_pdf_stats(path: pathlib.Path, threshold: int | None) -> PdfStats | str 
 	Quickly inspect the pdf file, cheapest checks going first:
 	only the cross-reference table, the page tree and a single image (at the middle page) are read.
 
-	Returns stats of colored jpeg-based files not yet optimized by JPEGmini
+	Returns stats of colored jpeg-based files JPEGmini can optimize
 	(having more bytes per page than the threshold, if set), None for the others,
 	or error message if the file can not be inspected.
 	"""
@@ -548,7 +556,7 @@ def _get_pdf_stats(path: pathlib.Path, threshold: int | None) -> PdfStats | str 
 				image is None or
 				not image.jpeg or
 				not image.colored or
-				_is_jpegmini_optimized(image.get_data())
+				_is_optimized(image.get_data())
 			):
 				return None
 			return PdfStats(path=path, size=size, pages=pages)
@@ -605,7 +613,7 @@ def _parse_threshold(ctx, param, value: str | None) -> int | None:
 def optimize_suggest(directory: pathlib.Path, exceptions: pathlib.Path, threshold: int | None) -> None:
 	"""
 	Find pdf files in DIRECTORY (recursively) worth being optimized:
-	colored jpeg-based files not yet optimized by JPEGmini,
+	colored jpeg-based files JPEGmini can optimize,
 	having more bytes per page than the threshold (the median one, unless set explicitly).
 
 	Files listed in exceptions (by name or by path relative to the elibrary root) are never suggested.
@@ -658,7 +666,7 @@ def optimize_suggest(directory: pathlib.Path, exceptions: pathlib.Path, threshol
 				)
 	_log(
 		f"Inspected {len(paths)} files in {format_duration(time.monotonic() - inspection_started)}, "
-		f"{len(candidates)} of them are colored jpeg-based ones not yet optimized by JPEGmini"
+		f"{len(candidates)} of them are optimizable"
 		+ (f" above {utils.pretty_print_file_size(threshold)} per page" if threshold is not None else "")
 	)
 
