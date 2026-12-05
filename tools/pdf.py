@@ -21,7 +21,7 @@ import pypdf
 
 from dancebooks import utils
 from dancebooks.config import config
-from dancebooks.img import Geometry, Matrix, TurboJpeg, estimate_jpeg_quality
+from dancebooks.img import POINTS_PER_INCH, Geometry, Matrix, TurboJpeg, estimate_jpeg_quality
 
 
 def is_path_valid(path):
@@ -65,10 +65,6 @@ def crop_jpeg_data(data: bytes, *, output: Geometry) -> tuple[bytes | None, Geom
 	if region.size == image.size:
 		return (None, region)
 	return (TurboJpeg().crop(data, region), region)
-
-
-# pdf user space units per inch
-POINTS_PER_INCH = 72
 
 
 def _print_page_info(
@@ -241,6 +237,18 @@ def _get_resolution(ctm: Matrix, image: Geometry) -> tuple[float, float]:
 	)
 
 
+def _get_jpeg_image(xobject: pypdf.generic.StreamObject, idx: int, *, unsupported: tuple[str, ...]) -> _Image:
+	"""
+	Wrap image XObject painted at page idx, refusing non-jpeg ones and the ones having any of unsupported keys.
+	"""
+	image = _Image.from_settings(xobject, xobject.get_data)
+	if not image.jpeg:
+		raise click.ClickException(f"Only jpeg images are supported, got {image.filters} at page {idx}")
+	if (key := next((k for k in unsupported if k in xobject), None)) is not None:
+		raise click.ClickException(f"Images with {key} are not supported, got one at page {idx}")
+	return image
+
+
 def _extract(path: pathlib.Path, output_dir: pathlib.Path) -> list[pathlib.Path]:
 	"""
 	Extract jpeg images (exactly one per page) from pdf file into output_dir,
@@ -263,12 +271,8 @@ def _extract(path: pathlib.Path, output_dir: pathlib.Path) -> list[pathlib.Path]
 			region = ctm.get_visible_region(page.cropbox, size.width, size.height)
 		except ValueError as ex:
 			raise click.ClickException(f"{ex} at page {idx}")
-		image = _Image.from_settings(xobject, xobject.get_data)
-		if not image.jpeg:
-			raise click.ClickException(f"Only jpeg images are supported, got {image.filters} at page {idx}")
 		# these would be lost upon extraction
-		if (key := next((k for k in ("/Decode", "/SMask", "/Mask") if k in xobject), None)) is not None:
-			raise click.ClickException(f"Images with {key} are not supported, got one at page {idx}")
+		image = _get_jpeg_image(xobject, idx, unsupported=("/Decode", "/SMask", "/Mask"))
 		images.append((image, size, region, _get_page_size(page), _get_resolution(ctm, size)))
 
 	print(f"Extracting images from {path} into {output_dir}")
@@ -290,15 +294,18 @@ def _extract(path: pathlib.Path, output_dir: pathlib.Path) -> list[pathlib.Path]
 	return paths
 
 
-@main.command()
-@click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=pathlib.Path))
-@click.option(
+_output_dir_option = click.option(
 	"--output-dir",
 	type=click.Path(exists=True, file_okay=False, writable=True, path_type=pathlib.Path),
 	default=pathlib.Path("."),
 	show_default=True,
 	help="Directory to write images to",
 )
+
+
+@main.command()
+@click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=pathlib.Path))
+@_output_dir_option
 def extract(path: pathlib.Path, output_dir: pathlib.Path) -> None:
 	"""
 	Extract jpeg images (exactly one per page) from pdf file at PATH,
@@ -309,6 +316,120 @@ def extract(path: pathlib.Path, output_dir: pathlib.Path) -> None:
 	"""
 	paths = _extract(path, output_dir)
 	print(f"Extracted {len(paths)} images")
+
+
+@dataclasses.dataclass(frozen=True)
+class _Page:
+	"""
+	Canvas covering the visible region of the page and images to be painted onto it.
+	"""
+	canvas: Geometry
+	dpi: tuple[float, float]
+	images: list[_Image]
+
+
+def _layout_page(page: pypdf.PageObject, idx: int) -> _Page:
+	"""
+	Place images painted on the page (at least one is expected) onto the canvas
+	covering the visible region of the page at the highest resolution among them.
+
+	Images are never resized, hence all of them are expected to be of the same resolution.
+	"""
+	images = []
+	for xobject, ctm in _list_page_images(page):
+		image = _get_jpeg_image(xobject, idx, unsupported=("/Decode", "/SMask"))
+		if not ctm.is_upright():
+			raise click.ClickException(f"Only upright images are supported, got matrix {ctm} at page {idx}")
+		mask = xobject["/Mask"] if "/Mask" in xobject else None
+		if mask is not None and not isinstance(mask, pypdf.generic.StreamObject):
+			raise click.ClickException(f"Color key masking is not supported, got one at page {idx}")
+		# pixel size is taken from the jpeg header rather than from the image dictionary
+		size, _ = TurboJpeg().decode_header(image.get_data())
+		images.append((image, mask, ctm, size))
+	if not images:
+		raise click.ClickException(f"At least one image per page is expected, got none at page {idx}")
+
+	resolutions = [_get_resolution(ctm, size) for _, _, ctm, size in images]
+	dpi = (max(x for x, _ in resolutions), max(y for _, y in resolutions))
+	box = page.cropbox
+
+	result = []
+	for image, mask, ctm, size in images:
+		# the image is painted onto the unit square
+		rect = (ctm.translate_x, ctm.translate_y, ctm.translate_x + ctm.scale_x, ctm.translate_y + ctm.scale_y)
+		region = Geometry.from_rect(rect, box=box, dpi=dpi)
+		if region.size != size.size:
+			raise click.ClickException(
+				f"Image of {size} would have to be resized to {region.width}x{region.height} at page {idx}"
+			)
+		if mask is not None and (mask["/Width"], mask["/Height"]) != size.size:
+			raise click.ClickException(
+				f"Mask of {mask['/Width']}x{mask['/Height']} would have to be resized to {size} at page {idx}"
+			)
+		result.append(dataclasses.replace(image, mask=mask, region=region))
+	canvas = Geometry.from_rect(box, box=box, dpi=dpi)
+	return _Page(canvas=canvas, dpi=dpi, images=result)
+
+
+def _decode_mask(mask: pypdf.generic.StreamObject) -> pil.Image.Image:
+	"""
+	Decode stencil mask into the alpha channel.
+	"""
+	# pypdf applies /Decode, hence decoded sample of 0 marks the area to be painted
+	return mask.decode_as_image().convert("L").point(lambda value: 255 - value)
+
+
+def _paint_page(page: _Page) -> pil.Image.Image:
+	"""
+	Paint images onto white canvas as is, in painting order.
+	"""
+	canvas = pil.Image.new("RGB", page.canvas.size, "white")
+	for image in page.images:
+		img = pil.Image.open(io.BytesIO(image.get_data())).convert("RGB")
+		mask = _decode_mask(image.mask) if image.mask is not None else None
+		canvas.paste(img, image.region.offset, mask)
+	return canvas
+
+
+@main.command()
+@click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=pathlib.Path))
+@_output_dir_option
+def render(path: pathlib.Path, output_dir: pathlib.Path) -> None:
+	"""
+	Render every page of pdf file at PATH by painting the jpeg images found on it
+	at the highest resolution among them.
+	Images are never resized, pages having images of different resolutions are refused.
+	Anything else (e. g. text) is not painted.
+
+	Pages are written to output dir as page-NNNN.bmp, overwriting existing ones.
+	"""
+	reader = pypdf.PdfReader(path)
+	# check everything beforehand, so that nothing is written for unsupported files
+	pages = [(page, _layout_page(page, idx)) for idx, page in enumerate(reader.pages, start=1)]
+
+	print(f"Rendering pages of {path} into {output_dir}")
+	for idx, (page, layout) in enumerate(pages, start=1):
+		canvas = _paint_page(layout)
+		dpi = layout.dpi
+		if page.rotation:
+			# /Rotate is clockwise, lossless for multiples of 90 degrees
+			canvas = canvas.rotate(-page.rotation, expand=True)
+			if page.rotation % 180:
+				x_dpi, y_dpi = dpi
+				dpi = (y_dpi, x_dpi)
+
+		p = output_dir / f"page-{idx:04}.bmp"
+		_print_page_info(
+			idx,
+			p,
+			image=Geometry(*canvas.size),
+			region=None,
+			page_size=(canvas.width / dpi[0], canvas.height / dpi[1]),
+			dpi=dpi,
+		)
+		with open(p, "wb") as bmp:
+			canvas.save(bmp, format="BMP", dpi=dpi)
+	print(f"Rendered {len(pages)} pages")
 
 
 @main.command()
@@ -420,6 +541,10 @@ class _Image:
 	# Neither of these is considered colored.
 	colorspace: object | None
 	get_data: typing.Callable[[], bytes]
+	# stencil mask (/Mask) the image is painted through
+	mask: pypdf.generic.StreamObject | None = None
+	# canvas region the image is painted onto, set upon rendering
+	region: Geometry | None = None
 
 	@classmethod
 	def from_settings(cls, settings, get_data: typing.Callable[[], bytes]) -> "_Image":

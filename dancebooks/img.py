@@ -10,6 +10,10 @@ import click
 import PIL.Image
 
 
+# pdf user space units per inch
+POINTS_PER_INCH = 72
+
+
 @dataclasses.dataclass(frozen=True)
 class Geometry:
 	"""
@@ -51,6 +55,30 @@ class Geometry:
 		except Exception as ex:
 			print(repr(ex))
 			raise click.BadParameter("geometry should be {width}x{height} or {width}x{height}+{x}+{y}")
+
+	@classmethod
+	def from_rect(
+		cls,
+		rect: typing.Sequence[float],
+		*,
+		box: typing.Sequence[float],
+		dpi: tuple[float, float],
+	) -> Geometry:
+		"""
+		Pixel region covered by the PDF rect (left, bottom, right, top)
+		on the canvas rendered from the box at the given resolution.
+		"""
+		left, bottom, right, top = rect
+		box_left, _, _, box_top = box
+		scale_x, scale_y = (d / POINTS_PER_INCH for d in dpi)
+		x = round((left - box_left) * scale_x)
+		y = round((box_top - top) * scale_y)
+		return cls(
+			width=round((right - box_left) * scale_x) - x,
+			height=round((box_top - bottom) * scale_y) - y,
+			x=x,
+			y=y,
+		)
 
 	@property
 	def size(self) -> tuple[int, int]:

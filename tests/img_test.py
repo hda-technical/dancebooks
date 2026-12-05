@@ -31,6 +31,18 @@ def test_geometry_align():
 	assert Geometry(2000, 401).align(image, mcu) == Geometry(1003, 401, 0, 192)
 
 
+def test_geometry_from_rect():
+	# 3.63x5.81 in page at 300 dpi
+	box = (0, 0.02, 261.6, 418.32)
+	assert Geometry.from_rect(box, box=box, dpi=(300, 300)) == Geometry(1090, 1743, 0, 0)
+	# rect inside the box, y axis being flipped
+	assert Geometry.from_rect((92.65, 169.68, 164.65, 204.72), box=box, dpi=(300, 300)) == Geometry(300, 146, 386, 890)
+	# rect overflowing the box keeps its size
+	assert Geometry.from_rect((-24, 0.02, 237.6, 418.32), box=box, dpi=(300, 300)) == Geometry(1090, 1743, -100, 0)
+	# anisotropic resolution
+	assert Geometry.from_rect((0, 0, 72, 72), box=(0, 0, 72, 72), dpi=(144, 72)) == Geometry(144, 72, 0, 0)
+
+
 def test_matrix():
 	scale = Matrix(scale_x=2, scale_y=3)
 	shift = Matrix(translate_x=10, translate_y=20)
