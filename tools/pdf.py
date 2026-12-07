@@ -207,15 +207,31 @@ def assemble(output_size: Geometry | None) -> None:
 		print("No pages to merge")
 
 
-def _list_page_images(page: pypdf.PageObject) -> list[tuple[pypdf.generic.StreamObject, Matrix]]:
+def _has_text(page: pypdf.PageObject) -> bool:
 	"""
-	List image XObjects painted on the page, along with their transformation matrices.
+	Check if the page shows any text, invisible one (e. g. OCR layer) included.
 	"""
-	if (contents := page.get_contents()) is None:
-		return []
-	# inherited resources are copied into the page by pypdf
-	resources = page.get("/Resources", pypdf.generic.DictionaryObject())
-	return list(_iter_xobject_images(resources, contents, page.pdf))
+	return any(operator == b"BT" for _, operator, _, _ in _iter_page_operations(page))
+
+
+def _find_lost_content(reader: pypdf.PdfReader, *, text_pages: typing.Iterable[int]) -> list[str]:
+	"""
+	Describe the content lost upon re-assembly of the file from page images:
+	outline, annotations and text.
+
+	Text is looked for at the given pages (counted from 1) only, as parsing page contents is slow.
+	"""
+	lost = []
+	outlines = reader.root_object.get("/Outlines")
+	if outlines is not None and "/First" in outlines.get_object():
+		lost.append("outline")
+	annotated = next((idx for idx, page in enumerate(reader.pages, start=1) if page.annotations), None)
+	if annotated is not None:
+		lost.append(f"annotations (e. g. at page {annotated})")
+	shown = next((idx for idx in text_pages if _has_text(reader.pages[idx - 1])), None)
+	if shown is not None:
+		lost.append(f"text (e. g. at page {shown})")
+	return lost
 
 
 def _get_page_size(page: pypdf.PageObject) -> tuple[float, float]:
@@ -249,20 +265,18 @@ def _get_jpeg_image(xobject: pypdf.generic.StreamObject, idx: int, *, unsupporte
 	return image
 
 
-def _extract(path: pathlib.Path, output_dir: pathlib.Path) -> list[pathlib.Path]:
+def _extract(path: pathlib.Path, reader: pypdf.PdfReader, output_dir: pathlib.Path) -> list[pathlib.Path]:
 	"""
-	Extract jpeg images (exactly one per page) from pdf file into output_dir,
+	Extract jpeg images (exactly one per page) from pdf file read by reader into output_dir,
 	cropping them losslessly to the visible region of the page.
-	Page margins around the images are lost.
+	Page margins around the images and anything else (e. g. text) are lost.
 
 	Returns paths of the extracted images, in page order.
 	"""
-	reader = pypdf.PdfReader(path)
-
 	# check everything beforehand, so that nothing is written for unsupported files
 	images = []
 	for idx, page in enumerate(reader.pages, start=1):
-		xobjects = _list_page_images(page)
+		xobjects = list(_iter_page_images(page))
 		if len(xobjects) != 1:
 			raise click.ClickException(f"Exactly one image per page is expected, got {len(xobjects)} images at page {idx}")
 		xobject, ctm = xobjects[0]
@@ -310,11 +324,11 @@ def extract(path: pathlib.Path, output_dir: pathlib.Path) -> None:
 	"""
 	Extract jpeg images (exactly one per page) from pdf file at PATH,
 	cropping them losslessly to the visible region of the page.
-	Page margins around the images are lost.
+	Page margins around the images and anything else (e. g. text) are lost.
 
 	Images are written to output dir as page-NNNN.jpg, overwriting existing ones.
 	"""
-	paths = _extract(path, output_dir)
+	paths = _extract(path, pypdf.PdfReader(path), output_dir)
 	print(f"Extracted {len(paths)} images")
 
 
@@ -336,7 +350,7 @@ def _layout_page(page: pypdf.PageObject, idx: int) -> _Page:
 	Images are never resized, hence all of them are expected to be of the same resolution.
 	"""
 	images = []
-	for xobject, ctm in _list_page_images(page):
+	for xobject, ctm in _iter_page_images(page):
 		image = _get_jpeg_image(xobject, idx, unsupported=("/Decode", "/SMask"))
 		if not ctm.is_upright():
 			raise click.ClickException(f"Only upright images are supported, got matrix {ctm} at page {idx}")
@@ -440,7 +454,7 @@ def info(path: pathlib.Path) -> None:
 	"""
 	reader = pypdf.PdfReader(path)
 	for idx, page in enumerate(reader.pages, start=1):
-		xobjects = _list_page_images(page)
+		xobjects = list(_iter_page_images(page))
 		if not xobjects:
 			print(f"Page {idx}: no images")
 		for xobject, ctm in xobjects:
@@ -463,16 +477,27 @@ def info(path: pathlib.Path) -> None:
 
 @main.command()
 @click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=pathlib.Path))
-def optimize(path: pathlib.Path) -> None:
+@click.option("--force", is_flag=True, help="Optimize even if outline, annotations or text are lost")
+def optimize(path: pathlib.Path, force: bool) -> None:
 	"""
 	Re-assemble pdf file made of jpeg images (one per page) with images optimized via JPEGmini.
+
+	Files having outline, annotations or text are refused unless --force is passed,
+	as these are lost upon re-assembly.
 
 	The result is saved next to the source file overwriting it.
 	"""
 	original_size = path.stat().st_size
+	reader = pypdf.PdfReader(path)
+	if lost := _find_lost_content(reader, text_pages=range(1, len(reader.pages) + 1)):
+		message = f"{path} has {', '.join(lost)}, which would be lost upon optimization"
+		if not force:
+			raise click.ClickException(f"{message}, pass --force to optimize anyway")
+		_log(f"{message}, proceeding as forced")
+
 	with tempfile.TemporaryDirectory(prefix="optimize.", dir=path.parent) as tmp:
 		tmp_dir = pathlib.Path(tmp)
-		paths = _extract(path, tmp_dir)
+		paths = _extract(path, reader, tmp_dir)
 
 		# checking every image is slow, hence a few random ones are checked
 		SAMPLE_SIZE = 5
@@ -587,19 +612,17 @@ def _is_optimized(data: bytes) -> bool:
 	)
 
 
-def _iter_xobject_images(
+def _iter_operations(
 	resources: pypdf.generic.PdfObject,
 	contents: pypdf.generic.ContentStream,
 	pdf: pypdf.PdfReader,
 	*,
 	ctm: Matrix = Matrix(),
 	depth: int = 0,
-) -> typing.Iterator[tuple[pypdf.generic.StreamObject, Matrix]]:
+) -> typing.Iterator[tuple[list, bytes, Matrix, pypdf.generic.DictionaryObject]]:
 	"""
-	Iterate over image XObjects painted by the content stream, along with their transformation matrices,
-	descending into form XObjects, as some scans wrap page images into these.
-
-	Resources might list images painted elsewhere, e. g. PyFPDF 1.7 shares them between all pages.
+	Iterate over operations of the content stream, along with the current transformation matrix and resources,
+	descending into form XObjects instead of painting them, as some scans wrap page images into these.
 	"""
 	MAX_DEPTH = 3
 	if depth > MAX_DEPTH:
@@ -617,31 +640,51 @@ def _iter_xobject_images(
 			case b"Do":
 				# unlike get(), indexing resolves indirect objects
 				xobject = resources["/XObject"][operands[0]]
-				match xobject["/Subtype"]:
-					case "/Image":
-						yield (xobject, ctm)
-					case "/Form":
-						# forms lacking resources inherit the enclosing ones
-						yield from _iter_xobject_images(
-							xobject.get("/Resources", resources),
-							pypdf.generic.ContentStream(xobject, pdf),
-							pdf,
-							ctm=Matrix(*map(float, xobject.get("/Matrix", []))) * ctm,
-							depth=depth + 1,
-						)
+				if xobject["/Subtype"] == "/Form":
+					# forms lacking resources inherit the enclosing ones
+					yield from _iter_operations(
+						xobject.get("/Resources", resources),
+						pypdf.generic.ContentStream(xobject, pdf),
+						pdf,
+						ctm=Matrix(*map(float, xobject.get("/Matrix", []))) * ctm,
+						depth=depth + 1,
+					)
+					continue
+		yield (operands, operator, ctm, resources)
+
+
+def _iter_page_operations(
+	page: pypdf.PageObject,
+) -> typing.Iterator[tuple[list, bytes, Matrix, pypdf.generic.DictionaryObject]]:
+	"""
+	Iterate over operations of the page contents (see _iter_operations).
+	"""
+	if (contents := page.get_contents()) is None:
+		return
+	# inherited resources are copied into the page by pypdf
+	resources = page.get("/Resources", pypdf.generic.DictionaryObject())
+	yield from _iter_operations(resources, contents, page.pdf)
+
+
+def _iter_page_images(page: pypdf.PageObject) -> typing.Iterator[tuple[pypdf.generic.StreamObject, Matrix]]:
+	"""
+	Iterate over image XObjects painted on the page, along with their transformation matrices.
+
+	Resources might list images painted elsewhere, e. g. PyFPDF 1.7 shares them between all pages.
+	"""
+	for operands, operator, ctm, resources in _iter_page_operations(page):
+		if operator == b"Do" and (xobject := resources["/XObject"][operands[0]])["/Subtype"] == "/Image":
+			yield (xobject, ctm)
 
 
 def _find_image(page: pypdf.PageObject) -> _Image | None:
-	contents = page.get_contents()
-	if contents is None:
-		return None
-
-	# inherited resources are copied into the page by pypdf
-	resources = page.get("/Resources", pypdf.generic.DictionaryObject())
-	for xobject, _ in _iter_xobject_images(resources, contents, page.pdf):
+	for xobject, _ in _iter_page_images(page):
 		# pypdf leaves DCTDecode-encoded data intact
 		return _Image.from_settings(xobject, xobject.get_data)
 
+	contents = page.get_contents()
+	if contents is None:
+		return None
 	# some scans embed images right into the page content stream (BI ... ID ... EI)
 	for operands, operator in contents.operations:
 		if operator == b"INLINE IMAGE":
@@ -653,9 +696,9 @@ def _find_image(page: pypdf.PageObject) -> _Image | None:
 def _get_pdf_stats(path: pathlib.Path, threshold: int | None) -> PdfStats | str | None:
 	"""
 	Quickly inspect the pdf file, cheapest checks going first:
-	only the cross-reference table, the page tree and a single image (at the middle page) are read.
+	only the cross-reference table, the page tree and the contents of the middle page are read.
 
-	Returns stats of colored jpeg-based files JPEGmini can optimize
+	Returns stats of colored jpeg-based files JPEGmini can optimize without losing anything else
 	(having more bytes per page than the threshold, if set), None for the others,
 	or error message if the file can not be inspected.
 	"""
@@ -681,7 +724,8 @@ def _get_pdf_stats(path: pathlib.Path, threshold: int | None) -> PdfStats | str 
 				image is None or
 				not image.jpeg or
 				not image.colored or
-				_is_optimized(image.get_data())
+				_is_optimized(image.get_data()) or
+				_find_lost_content(reader, text_pages=[pages // 2 + 1])
 			):
 				return None
 			return PdfStats(path=path, size=size, pages=pages)
@@ -738,7 +782,7 @@ def _parse_threshold(ctx, param, value: str | None) -> int | None:
 def optimize_suggest(directory: pathlib.Path, exceptions: pathlib.Path, threshold: int | None) -> None:
 	"""
 	Find pdf files in DIRECTORY (recursively) worth being optimized:
-	colored jpeg-based files JPEGmini can optimize,
+	colored jpeg-based files JPEGmini can optimize without losing outline, annotations or text,
 	having more bytes per page than the threshold (the median one, unless set explicitly).
 
 	Files listed in exceptions (by name or by path relative to the elibrary root) are never suggested.
