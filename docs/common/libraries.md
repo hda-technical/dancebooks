@@ -462,6 +462,44 @@ _Из переписки на портале udo.rsl.ru._
 >
 > Служба электронной доставки  ГПИБ России.
 
+## 🇸🇮 Narodna in univerzitetna knjižnica, Ljubljana { #NUK }
+
+| Alias | Можно выкладывать | Каталог |
+| --- | --- | --- |
+| NUK | ✅ | [plus.cobiss.net](https://plus.cobiss.net/cobiss/si/en/) |
+
+> Dear Sir / Madam
+>
+> My name is Yuriy.
+> I am a dance historian, amateur bibliographer,
+> and current maintainer of the Historical Dance Bibliography at https://bib.hda.org.ru.
+>
+> Along with the basic bibliographic data, I offer downloads of the items not available online
+>
+> In 2018 I ordered a digital copy of Bernhard Klemm edition of Kathehismus der Tanzkunst
+> (https://plus.cobiss.net/cobiss/si/en/data/cobib/197627648/nuk) through books2ebooks.
+> Your EOD terms limit delivered files to the customer's own use,
+> with other uses requiring a separate written agreement.
+> So I would like to ask:
+>
+> May I publish the copy on our website, non-commercially and with credit to NUK?
+>
+> If it is possible, could you, please, make the book available online on dlib.si instead?
+>
+> Thank you,
+>
+> Yuriy.
+
+---
+
+> Dear Sir,
+>
+> Book is in public domain so you can publish it without any restrictions with credits to NUK.
+>
+> Best regards,
+>
+> Dlib team
+
 ## 🇺🇸 Harold B. Lee Library, Brigham Young University, Provo, Utah { #BYU }
 
 | Alias | Можно выкладывать |
