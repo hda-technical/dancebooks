@@ -222,6 +222,7 @@ def get_jena(*, id):
 		"jportal": "https://zs.thulb.uni-jena.de",
 		"ufb": "https://dhb.thulb.uni-jena.de",
 		"HisBest": "https://collections.thulb.uni-jena.de",
+		"col": "https://collections.thulb.uni-jena.de",
 	}
 	METS_NS = {
 		"mets": "http://www.loc.gov/METS/",
