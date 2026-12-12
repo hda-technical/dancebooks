@@ -8,7 +8,7 @@
 	<Contact>georgthegreat@gmail.com</Contact>
  	<Url type="text/html" template="https://bib.hda.org.ru/search?title={searchTerms}"/>
 
-	<Image height="16" width="16" type="image/png">https://bib.hda.org.ru/images/icon/persimmon.016x016.png</Image>
+	<Image height="16" width="16" type="image/svg+xml">https://bib.hda.org.ru/images/icon/persimmon.svg</Image>
 	<Developer>Yuriy Chernyshov</Developer>
 	<Attribution>Search data Copyright 2014, Yuriy Chernyshov, All Rights Reserved</Attribution>
 	<SyndicationRight>open</SyndicationRight>
