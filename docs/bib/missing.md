@@ -211,7 +211,6 @@ _This table is intended to be accurate, yet sometimes it is slightly outdated._
 | 1820 | F. J. Lambert | Treatise on Dancing | `[Guillard, 1989]` | |
 | 1810–1830? | | Contrdanse | | [NLB](http://unicat.nlb.by/opac/pls/pages.view_doc?off=0&siz=&qid=96856&format=full&nn=2768) |
 | 1821 | Thomas Wilson | Thompson's Twenty Four Country Dances for the year 1821 | [[Cooper, #06]](https://www.regencydances.org/paper006.php) | |
-| 1821–1823 | | Choix de rondes à danser | `[Klemm #03]`<br/>`[Klemm #06]` | [1821 @ Gallica](https://gallica.bnf.fr/ark:/12148/bpt6k54486775)<br/>[1822 @ Gallica](https://gallica.bnf.fr/ark:/12148/bpt6k5448716t)<br/>[1823 @ BNF](https://catalogue.bnf.fr/ark:/12148/cb44007042n) |
 | 1822 | Carl Friedrich Förster | Anweisung zur Tanzkunst<br/>_Published in Breslau_<br/>_Good quality copy needed_ | `[Klemm #02]`<br/>`[Klemm #03]`<br/>`[Klemm #06]`<br/>`[Germanorum, 1914]`<br/>[[Forster, 1822]](https://bib.hda.org.ru/bib/books/forster_1822) | |
 | 1822 | Fr. Wolf | Kurze Uebersicht der niedern Tanzkunst, oder: die Art und Weise seinen Körper auszubilden und einen richtigen Gang und Fester Schritt im Gehen zu erhalten | `[Charinomos, 1825]`<br/>`[Klemm #03]`<br/>`[Klemm #06]`<br/>`[Germanorum, 1914]` | |
 | 1822 | Philippe Musard | Seventeenth Set of Quadrilles | | [archive.org](https://archive.org/details/Musards17thSetOfQuadrilles) |
@@ -681,6 +680,7 @@ _This part of the list is to joined with the general table_
 | 1814 | Александр Петрович Вельяшев | Описание праздника, данного в Москве 19 мая 1814 | | [SHPL](http://elib.shpl.ru/ru/nodes/23231) | Описание праздника, ничего про танцы нет. |
 | 1816 | | Le cle du caveau | | [RSL](https://search.rsl.ru/ru/record/01002068171) | Тексты песенок, некоторые про танцы. |
 | 1820 | Robustiano Gironi | Le danze dei greci | | [archive.org](https://archive.org/details/ledanzedeigrecid00giro) | Книга про танцы в античности. |
+| 1821–1823 | | Choix de rondes à danser | `[Klemm #03]`<br/>`[Klemm #06]` | [1821 @ Gallica](https://gallica.bnf.fr/ark:/12148/bpt6k54486775)<br/>[1822 @ Gallica](https://gallica.bnf.fr/ark:/12148/bpt6k5448716t)<br/>[1823 @ BNF](https://catalogue.bnf.fr/ark:/12148/cb44007042n) | Тексты песенок. |
 | 1829 | Giustina Renier Michiel | Origine delle feste veneziane | `[2. Rothenfelser]` | [HathiTrust](https://catalog.hathitrust.org/Record/009725570) | |
 | 1834–1838? | Gaetano Duro<br/>Pasquale Chiodi | Tarantella: ballo napolitano.<br/>_Tarantella music and drawing_ | `[4. Rothenfelser]` | [Stuttgart](https://nbn-resolving.de/urn:nbn:de:bsz:24-digibib-bsz4967427364) | |
 | 1835 | | Encyclopédie pittoresque de la musique | | [Google / UChicago](https://books.google.com/books?id=SHhFAQAAMAAJ) | Содержит статью про _болеро_, но не более. |
