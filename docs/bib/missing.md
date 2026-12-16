@@ -756,6 +756,7 @@ _This part of the list is to joined with the general table_
 | Date | Nickname | Author | Title | Links |
 | ---- | -------- | ------ | ----- | ----- |
 | 18-- | `[Bärtholomaus]` | Fr. Bärtholomaus (?) | Unidentified catalogue referenced by multiple others | |
+| 1932 | `[Archives]` | Albert Sandt | Bibliographie générale de la danse | https://bib.hda.org.ru/books/archives_1932_no00 |
 | 1936–1941 | `[Magriel]` | Paul David Magriel | A Bibliography of Dancing | https://bib.hda.org.ru/books/magriel_1936_bibliography<br/>https://bib.hda.org.ru/books/magriel_1941_bibliography |
 | 1994 | `[Terpsichore]` | Madison U. Sowell | The Art of Terpsichore. From Renaissance Festivals to Romantic Ballets. An Exhibition of Dance-related Rare Books and Prints in Honor of the Annual Conference of the Society of Dance History Scholars Held at Brigham Young University | https://bib.hda.org.ru/books/terpsichore_1994_exhibition |
 | 1997 | `[Lindahl Annotated]` | Greg Lindahl | Annotated Bibliography of Renaissance Dance| `Ancillary sources (not in bibliography)/Bibliographies of the others/Greg Lindahl - Annotated bibliography of Renaissance dance.pdf` |
