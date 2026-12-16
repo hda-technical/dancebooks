@@ -817,6 +817,7 @@ def validate_source_file(item, errors):
 	MULTILANG_FILES = {
 		"_antidance.bib",
 		"_collection.bib",
+		"_etiquette.bib",
 		"_periodical.bib",
 		"_periodical-modern.bib",
 		"_problems.bib",

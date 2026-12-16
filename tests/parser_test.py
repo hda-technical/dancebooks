@@ -98,7 +98,13 @@ def test_parsing_multiline_note():
 r"""
 @book(
 	wrapped_1900,
-	title = {	Multiline  note	},
+	title = {
+		Multiline title,
+		wrapped across
+
+		several lines
+	},
+	series = {	Unwrapped  series	},
 	year = {1900},
 	note = {
 		This note is wrapped across multiple lines.
@@ -110,7 +116,7 @@ r"""
 """
 	)
 	item = items[0]
-	#indentation of every line of the markdown value is dropped,
+	#indentation of every line of the wrapped value is dropped,
 	#as well as the spaces surrounding the value itself,
 	#while other values are kept as is
 	assert item.note == (
@@ -119,7 +125,9 @@ r"""
 		"\n"
 		"so the author can make a paragraph."
 	)
-	assert item.title == "\tMultiline  note\t"
+	#lines of the multiline value are joined with spaces
+	assert item.title == "Multiline title, wrapped across several lines"
+	assert item.get("series") == "\tUnwrapped  series\t"
 
 
 def test_html_rendering():

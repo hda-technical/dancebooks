@@ -13,6 +13,9 @@ from dancebooks import markdown
 from dancebooks import index as search_index
 from dancebooks import utils
 
+#values wrapped across several lines just like markdown ones, but joined into a single line
+MULTILINE_FIELDS = {"title"}
+
 class Availability(enum.Enum):
 	Unavailable = "unavailable"
 	AvailableElsewhere = "available-elsewhere"
@@ -226,10 +229,12 @@ class BibParser:
 
 	def finish_value(self, item):
 		"""
-		Stores the value read so far, dropping spaces trailing the wrapped markdown values
+		Stores the value read so far, dropping spaces trailing the wrapped values
 		"""
 		#WARN: value can be empty here in case of "key = {}" syntax
 		value = self.lexeme.rstrip() if self.trim_lines else self.lexeme
+		if self.key in MULTILINE_FIELDS:
+			value = " ".join(filter(None, map(str.strip, value.splitlines())))
 		self.set_item_param(item, self.key, value)
 		self.state = ParserState.DoneReadingValue
 		self.key = ""
@@ -439,7 +444,11 @@ class BibParser:
 					#their line breaks are kept as is, letting the note author decide
 					#whether the value should be wrapped when rendered,
 					#while the indentation of every line is dropped
-					self.trim_lines = (self.key in config.parser.markdown_params)
+					#multiline values are wrapped the same way, but their lines are joined with spaces
+					self.trim_lines = (
+						self.key in config.parser.markdown_params or
+						self.key in MULTILINE_FIELDS
+					)
 					if self.trim_lines:
 						#spaces leading the value are dropped as well
 						self.state = ParserState.SkippingIndentation
