@@ -205,33 +205,56 @@ def download_page_fast_v2(
 	)
 
 
-def download_book_fast_v3(manifest_url, output_folder):
+def _get_image_url_v3(canvas, kind: ImageKind):
+	match kind:
+		case ImageKind.RESOURCE:
+			image_url = canvas["items"][0]["items"][0]["body"]["id"]
+			# Image url has the following structure:
+			#
+			#     {base}/{region}/{size}/{rotation}/{quality}.{format}
+			#             full     max
+			#
+			# Region `full` (uncropped image) is valid in all versions of IIIF Image API.
+			# Size `full` (native resolution) was deprecated in Image API v2.1 and removed in v3.0,
+			# where `max` should be used instead.
+			# Certain manifests (e. g. polona.pl ones) still provide `full/full` urls,
+			# which are rejected by their v3 image servers with HTTP 400.
+			return image_url.replace("/full/full/", "/full/max/")
+		case ImageKind.RENDERING:
+			for rendering in canvas.get("rendering", []):
+				if rendering.get("format", "").startswith("image/"):
+					return rendering["id"]
+			raise ValueError(f"Canvas {canvas['id']} has no image in rendering section")
+		case _:
+			raise NotImplementedError(f"{kind} is not supported for IIIF v3")
+
+
+def download_book_fast_v3(
+	manifest_url,
+	output_folder,
+	*,
+	kind=ImageKind.RESOURCE,
+	extension="jpg",
+	**rq_kvargs,
+):
 	"""
 	Downloads entire book via IIIF protocol (v3).
 	Issues single request per image, but might be unsupported by certain backends.
 
 	API is documented here:
 	http://iiif.io/about/
+
+	`kind` selects the url each page is downloaded from (see ImageKind),
+	`extension` should match the format of the images served from there.
 	"""
-	manifest = utils.get_json(manifest_url)
+	manifest = utils.get_json(manifest_url, **rq_kvargs)
 	canvases = manifest["items"]
 	print(f"Will download {len(canvases)} pages")
 	for page, metadata in enumerate(canvases, start=1):
-		output_filename = utils.make_output_filename(output_folder, page, extension="jpg")
+		output_filename = utils.make_output_filename(output_folder, page, extension=extension)
 		if os.path.isfile(output_filename):
 			print(f"Skip downloading existing page #{page:04d}")
 			continue
-		image_url = metadata["items"][0]["items"][0]["body"]["id"]
-		# Image url has the following structure:
-		#
-		#     {base}/{region}/{size}/{rotation}/{quality}.{format}
-		#             full     max
-		#
-		# Region `full` (uncropped image) is valid in all versions of IIIF Image API.
-		# Size `full` (native resolution) was deprecated in Image API v2.1 and removed in v3.0,
-		# where `max` should be used instead.
-		# Certain manifests (e. g. polona.pl ones) still provide `full/full` urls,
-		# which are rejected by their v3 image servers with HTTP 400.
-		image_url = image_url.replace("/full/full/", "/full/max/")
+		image_url = _get_image_url_v3(metadata, kind)
 		print(f"Downloading page #{page:04d} from {image_url}")
-		utils.get_binary(output_filename, image_url)
+		utils.get_binary(output_filename, image_url, **rq_kvargs)

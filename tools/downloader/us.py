@@ -162,3 +162,23 @@ def get_princeton(*, id, from_page, to_page):
 			continue
 		print(f"Downloading page {page:04d} to {output_filename}")
 		utils.get_binary(output_filename, url)
+
+
+def get_uncg(*, id, har):
+	# www.digitalgreensboro.org is guarded by AWS WAF
+	headers = utils.load_har_session(
+		har,
+		hostname="www.digitalgreensboro.org",
+		cookie_domain=".digitalgreensboro.org",
+	)
+	# Redirects to the actual manifest served by TIND IIIF proxy
+	manifest_url = f"https://www.digitalgreensboro.org/record/{id}/export/iiif_manifest"
+	output_folder = utils.make_output_folder("uncg", id)
+	# Canvases link the original TIFFs in their rendering sections
+	iiif.download_book_fast_v3(
+		manifest_url,
+		output_folder,
+		kind=iiif.ImageKind.RENDERING,
+		extension="tif",
+		headers=headers,
+	)

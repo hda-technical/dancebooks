@@ -719,6 +719,21 @@ def us_princeton(id, from_page, to_page):
 
 
 @main.command()
+@click.option("--id", help="Id of the book to be downloaded (e. g. `55010`)", required=True)
+@click.option("--har", help="HAR file with requests to www.digitalgreensboro.org saved by the browser", type=Filename, required=True)
+def us_uncg(id, har):
+	"""
+	book from www.digitalgreensboro.org
+
+	\b
+	Open the book in the browser and save the network log
+	via Developer Tools -> Network -> Save All As HAR.
+	"""
+	import us
+	us.get_uncg(id=id, har=har)
+
+
+@main.command()
 @click.option("--id", help="Id of the book to be downloaded (e. g. `13001-wilson1808`)", required=True)
 def vwml(id):
 	"""

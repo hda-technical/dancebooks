@@ -119,6 +119,8 @@ def retry(try_count, delay=0, delay_backoff=1):
 			for try_number in range(try_count):
 				try:
 					return func(*args, **kwargs)
+				except AwsWafChallengeError:
+					raise
 				except Exception as ex:
 					# Most 4xx responses (i. e. the HTTP 404 marking the end of the book)
 					# won't get any better upon retrying.
@@ -140,6 +142,22 @@ def retry(try_count, delay=0, delay_backoff=1):
 			raise RuntimeError(f"Failed to get results after {try_number} retries")
 		return do_retry
 	return actual_decorator
+
+
+class AwsWafChallengeError(RuntimeError):
+	"""
+	AWS WAF replies with HTTP 202 and a JavaScript challenge page instead of the requested content.
+	Only a browser can pass the challenge, so there is no point in retrying.
+	"""
+	pass
+
+
+def raise_on_aws_waf_challenge(response: requests.Response):
+	if response.headers.get("x-amzn-waf-action") == "challenge":
+		raise AwsWafChallengeError(
+			f"Got AWS WAF challenge for {response.url}, "
+			"open the book in the browser and pass the freshly saved HAR file via --har"
+		)
 
 
 # Anubis (https://anubis.techaro.lol) protects the website by replying
@@ -267,6 +285,7 @@ def make_request(
 		response = session.send(session.prepare_request(rq), *args, timeout=TIMEOUT, **kwargs)
 		if is_anubis_challenge(response):
 			raise RuntimeError("Failed to pass Anubis challenge")
+	raise_on_aws_waf_challenge(response)
 	response.raise_for_status()
 	return response
 
