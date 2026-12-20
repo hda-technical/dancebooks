@@ -36,7 +36,8 @@ Never install `dancebooks` into the shared venv itself.
 - Compile translations: `make translations` (`pybabel compile -d www/translations`).
   Sources are `www/translations/{en,ru}/LC_MESSAGES/messages.po`.
 - Build docs: `make docs` (mkdocs, `strict: true`, outputs to untracked `www/static/docs`)
-- Validate the bibliography: `python tools/validate.py`
+- Validate the bibliography: `make validate` (runs `tools/validate.py` in `.venv`).
+  Pass flags via `ARGS`, e.g. `make validate ARGS=--urls`
   (flags: `--urls`, `--backups`, `--store-new-errors`, `--remove-missing-ids`).
   `--urls` and `--backups` are slow.
 - Lint: `pyflakes` is in requirements.

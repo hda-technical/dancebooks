@@ -26,6 +26,9 @@ test:
 	DANCEBOOKS_UNITTEST= \
 	$(VENV)/bin/python -m pytest -v tests
 
+validate:
+	$(VENV)/bin/python tools/validate.py $(ARGS)
+
 translations:
 	pybabel -v -q compile -d www/translations
 
@@ -102,4 +105,5 @@ requirements.txt:
 .PHONY: \
     docs \
     init \
-    requirements.txt
+    requirements.txt \
+    validate
