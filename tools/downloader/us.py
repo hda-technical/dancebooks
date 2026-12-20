@@ -97,7 +97,7 @@ def get_nypl(*, first, last):
 	for page in range(first, last + 1):
 		output_filename = utils.make_output_filename(output_folder, page=page, extension="jpg")
 		if os.path.isfile(output_filename):
-			print(f"Skip downloading exising page #{idx:04d}")
+			utils.notify_skip(page)
 			continue
 		# Download jpg files, as tif files require additional framing
 		url = f"https://iiif.nypl.org/iiif/3/{page}/full/max/0/default.jpg"
@@ -182,3 +182,23 @@ def get_uncg(*, id, har):
 		extension="tif",
 		headers=headers,
 	)
+
+
+def get_unc(*, id, from_page, to_page):
+	manifest = utils.get_json(f"https://dcr.lib.unc.edu/services/api/iiif/v3/{id}/manifest")
+	canvases = manifest["items"]
+	if to_page is None:
+		to_page = len(canvases)
+	output_folder = utils.make_output_folder("unc", id)
+	print(f"Going to download {to_page - from_page + 1} pages to {output_folder}")
+	for page in range(from_page, to_page + 1):
+		output_filename = utils.make_output_filename(output_folder, page, extension="tif")
+		if os.path.exists(output_filename):
+			utils.notify_skip(page)
+			continue
+		# Image service is named after the file object, whose original TIFF is served from /content
+		service_url = canvases[page - 1]["items"][0]["items"][0]["body"]["service"][0]["id"]
+		file_id = service_url.rsplit("/", 1)[-1]
+		url = f"https://dcr.lib.unc.edu/content/{file_id}"
+		print(f"Downloading page {page:04d} to {output_filename}")
+		utils.get_binary(output_filename, url)

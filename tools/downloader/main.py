@@ -719,6 +719,17 @@ def us_princeton(id, from_page, to_page):
 
 
 @main.command()
+@click.option("--id", help="Id of the book to be downloaded (e. g. `549f80cc-9119-4ac4-8d63-c029b7fc261e`)", required=True)
+@support_page_ranges()
+def us_unc(id, from_page, to_page):
+	"""
+	book from dcr.lib.unc.edu
+	"""
+	import us
+	us.get_unc(id=id, from_page=from_page, to_page=to_page)
+
+
+@main.command()
 @click.option("--id", help="Id of the book to be downloaded (e. g. `55010`)", required=True)
 @click.option("--har", help="HAR file with requests to www.digitalgreensboro.org saved by the browser", type=Filename, required=True)
 def us_uncg(id, har):
