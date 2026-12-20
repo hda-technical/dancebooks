@@ -111,3 +111,4 @@ __pycache__
 *.pdf
 www/static/docs
 migrations.yml
+.venv

@@ -18,8 +18,17 @@ Python >= 3.14.
 Run everything from the repo root.
 `dancebooks` is installed editable via `pyproject.toml`, and
 pytest uses `pythonpath = ["."]`, so `www` is importable.
+Production and testing checkouts share one venv with the dependencies
+(`SHARED_VENV`, default `~/env/dflt`),
+while each checkout installs its own `dancebooks` into a local `.venv` layered over it
+(a `.pth` file in `.venv` adds the shared site-packages).
+Run Python through `.venv/bin/python` (or activate `.venv`),
+so that `dancebooks` resolves to this checkout.
+Never install `dancebooks` into the shared venv itself.
 
-- Setup: `make init` (installs `requirements.txt` + `pip install -e .`)
+- Setup: `make init`
+  (installs `requirements.txt` into the shared venv, creates `.venv`,
+  then `pip install --no-deps -e .` into it)
 - Tests: `make test` (equivalent to `DANCEBOOKS_UNITTEST= pytest -v tests`)
 - Single test: `DANCEBOOKS_UNITTEST= pytest -v tests/parser_test.py::test_name`
 - Dev server: `make debug`

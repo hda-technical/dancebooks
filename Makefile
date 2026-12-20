@@ -6,17 +6,25 @@ TOUCH_RELOAD_PRODUCTION := /var/run/uwsgi/$(NAME).reload
 DHPARAM_TESTING := /etc/nginx/conf/bib-test.hda.org.ru/dh_param.pem
 DHPARAM_PRODUCTION := /etc/nginx/conf/bib.hda.org.ru/dh_param.pem
 
+# per-checkout venv with the local package, layered over a shared venv with the dependencies
+SHARED_VENV ?= $(HOME)/env/dflt
+VENV := $(CURDIR)/.venv
+PURELIB := -c 'import sysconfig; print(sysconfig.get_path("purelib"))'
+
 
 init:
-	pip install -r requirements.txt
-	pip install -e .
+	$(SHARED_VENV)/bin/pip install -r requirements.txt
+	$(SHARED_VENV)/bin/python -m venv $(VENV)
+	echo "import site; site.addsitedir('$$($(SHARED_VENV)/bin/python $(PURELIB))')" > \
+		"$$($(VENV)/bin/python $(PURELIB))/_shared_venv.pth"
+	$(VENV)/bin/pip install --no-deps -e .
 
 debug: translations
-	python www/main.py \
+	$(VENV)/bin/python www/main.py
 
 test:
 	DANCEBOOKS_UNITTEST= \
-	pytest -v tests
+	$(VENV)/bin/python -m pytest -v tests
 
 translations:
 	pybabel -v -q compile -d www/translations
