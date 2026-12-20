@@ -99,6 +99,7 @@
 
             // use www.loc.gov permalinks instead
             "hdl.loc.gov",
+            "lccn.loc.gov",
 
             "mirrorland.rpg.ru",
             "jscholarship.library.jhu.edu",
