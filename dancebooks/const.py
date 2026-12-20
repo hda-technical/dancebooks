@@ -312,6 +312,7 @@ _URL_PATTERNS = {
 	"search.nls.uk": r"https://search.nls.uk/permalink/44NLS_INST/j9lfge/alma\d+",
 	"efdss.org": r"https://www.efdss.org/vwml-digitised-resources/historic-dance-and-tune-books/\d+-[a-z0-9]+",
 	"zs.thulb.uni-jena.de": r"https://zs.thulb.uni-jena.de/receive/jportal_jpvolume_\d+",
+	"loc.gov": r"https://www.loc.gov/item/(|musdi\.|ihas\.|sm\d+\.)\d+",
 }
 
 URL_REGEXPS = {host: re.compile(pattern) for host, pattern in _URL_PATTERNS.items()}
