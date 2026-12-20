@@ -11,6 +11,12 @@ SHARED_VENV ?= $(HOME)/env/dflt
 VENV := $(CURDIR)/.venv
 PURELIB := -c 'import sysconfig; print(sysconfig.get_path("purelib"))'
 
+# make validate -- --flag ...: pass goals after validate to the script, turning them into no-op targets
+ifeq (validate,$(firstword $(MAKECMDGOALS)))
+VALIDATE_ARGS := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
+$(eval $(VALIDATE_ARGS):;@:)
+endif
+
 
 init:
 	$(SHARED_VENV)/bin/pip install -r requirements.txt
@@ -27,7 +33,7 @@ test:
 	$(VENV)/bin/python -m pytest -v tests
 
 validate:
-	$(VENV)/bin/python tools/validate.py $(ARGS)
+	$(VENV)/bin/python tools/validate.py $(VALIDATE_ARGS)
 
 translations:
 	pybabel -v -q compile -d www/translations
