@@ -611,6 +611,21 @@ The rights statement of the record itself reads
 >
 > Senior Reference Archivist
 
+## 🇺🇸 Library of Congress, Washington, D.C. { #LOC }
+
+| Alias | Можно выкладывать | Каталог |
+| --- | --- | --- |
+| LOC | ❓ | [loc.gov](https://www.loc.gov/) |
+
+_Hosting capability was not evaluated yet._
+
+Copies held by the library may be distinguished by the holding division:
+
+| Alias | Division |
+| --- | --- |
+| MD | Music Division |
+| RBSCD | Rare Book and Special Collections Division |
+
 ## 🇺🇸 University of North Carolina at Chapel Hill { #UNC }
 
 | Alias | Можно выкладывать | Каталог |

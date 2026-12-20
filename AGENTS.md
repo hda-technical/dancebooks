@@ -132,6 +132,8 @@ then touch the uwsgi reload file and ping `/ping`.
   Follow them when editing entries.
   Year ranges use en dash (`year = {1803–1804}`),
   while `pages` uses a plain hyphen (`pages = {37-43}`, enforced by `tools/validate.py`).
+- In `note` fields, call numbers go in backticks,
+  while holding locations and library departments are emphasized.
 - Library courtesy refers to the corresponding entry in `docs/common/libraries.md`.
   Scans obtained from a library are hosted only with its permission:
   - The correspondence granting the permission goes to `docs/common/libraries.md`
