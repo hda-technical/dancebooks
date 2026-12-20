@@ -16,8 +16,8 @@ Most commits are bibliography edits, not code changes.
 
 Python >= 3.14.
 Run everything from the repo root.
-`dancebooks` is installed editable via `pyproject.toml`,
-and pytest uses `pythonpath = ["."]`, so `www` is importable.
+`dancebooks` is installed editable via `pyproject.toml`, and
+pytest uses `pythonpath = ["."]`, so `www` is importable.
 
 - Setup: `make init` (installs `requirements.txt` + `pip install -e .`)
 - Tests: `make test` (equivalent to `DANCEBOOKS_UNITTEST= pytest -v tests`)
@@ -48,13 +48,13 @@ Any `from dancebooks.config import config` triggers this,
 so scripts and tests need a valid secrets file.
 `dancebooks.json` is the central schema definition:
 which bib fields are lists / ints / years / dates / bools / markdown,
-keyword taxonomy, blocked/allowed URL domains, search/index params,
-and `id_redirections` (old id → new id, used for renamed entries).
+keyword taxonomy, blocked/allowed URL domains, search/index params, and
+`id_redirections` (old id → new id, used for renamed entries).
 
 **Data flow:**
 `bib_parser.BibParser().parse_folder("bib")` parses every `.bib` file into `BibItem`s
-(field typing driven by config, `source` = `file.bib:line`)
-and builds an `index.Index` over the `index_params` from config.
+(field typing driven by config, `source` = `file.bib:line`) and
+builds an `index.Index` over the `index_params` from config.
 `www/main.py` does this once at module import, so the whole bibliography is in memory.
 `search.py` builds query predicates over items/index.
 `markdown.py` renders `transcriptions/*.md` and `note` fields
@@ -65,8 +65,8 @@ and builds an `index.Index` over the `index_params` from config.
 Schema migrations are in `migrations/` (yandex-pgmigrate `V####__name.sql`).
 
 **Tests run against the real bibliography.**
-For example, `tests/handlers_test.py` imports `www.main`
-and hard-codes real entry ids (`zarman_1905_russlav`, `wilson_1824`, ...).
+For example, `tests/handlers_test.py` imports `www.main` and
+hard-codes real entry ids (`zarman_1905_russlav`, `wilson_1824`, ...).
 Renaming/removing entries can break tests.
 Add the old id to `id_redirections` when renaming.
 
@@ -91,8 +91,8 @@ Shared protocol implementations:
 `iiif.py` (IIIF manifests v2/v3, preferred when a library offers them),
 `iip.py` (IIPImage), `deep_zoom.py`.
 Tiled sources are sewn together with `utils.download_and_sew_tiles` and `dancebooks.img`.
-`utils.py` also provides request helpers with retries, HAR-file session loading,
-and Cloudflare / Anubis challenge handling.
+`utils.py` also provides request helpers with retries, HAR-file session loading, and
+Cloudflare / Anubis challenge handling.
 Pages are written to `<source>_<id>/NNNN.<ext>` in the current directory.
 Existing pages are skipped, so interrupted downloads can be resumed.
 Some sources need no downloader, since saving images by hand yields the same files.
@@ -161,6 +161,7 @@ then touch the uwsgi reload file and ping `/ping`.
 - Keep lines short (roughly under 100 characters):
   break long sentences at clause boundaries or before parenthesized asides,
   as in `docs/bib/index.md`.
+  When breaking at `and`, keep it at the end of the line, not at the start of the next one.
   Do not hard-wrap mid-phrase at a fixed width.
 - Continuation lines inside list items are indented to stay within the item.
 - Keep code comments and docstrings short: one line stating the point,
