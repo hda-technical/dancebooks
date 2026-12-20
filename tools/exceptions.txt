@@ -159,7 +159,3 @@ Library/Short descriptions/19th century/[1899, us] Oskar Duenweg, P. J. Breinig 
 Library/Short descriptions/Country dances/[1817, us] Charles Christmas - Chrismas's Selection of the Most Fashionable Country Dances.pdf
 Library/Short descriptions/Country dances/[1843, en] J. Cronin - The Old English Country Dances.pdf
 Library/Short descriptions/Country dances/[1854, us] Hunter - Pop Goes the Weasel (Goucher copy).pdf
-
-# unc.edu - сломанные ссылки. То ли сайт умер, то ли что
-Library/Short descriptions/19th century/[1818, us] Francis Johnson - A Collection of New Cotillions Published by Setts.pdf
-Library/Short descriptions/19th century/Stephen Glover/[1845, us] Charles Coote, Stephen Glover - Les russes (UNC copy).pdf
