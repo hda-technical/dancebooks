@@ -104,6 +104,9 @@
             "mirrorland.rpg.ru",
             "jscholarship.library.jhu.edu",
 
+            // use dcr.lib.unc.edu instead
+            "dc.lib.unc.edu",
+
             // use imslp.org permalinks instead
             "imslp.net",
 
