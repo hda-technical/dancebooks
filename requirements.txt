@@ -22,7 +22,6 @@ pytest==9.2.0
 python-stdnum==2.2
 pytrovich==0.2.1
 requests==2.34.2
-s3cmd==2.4.0
 SQLAlchemy==2.1.10
 Unidecode==1.4.0
 Werkzeug==3.1.9
