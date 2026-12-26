@@ -50,6 +50,19 @@ def get_hathitrust(*, id, from_page, to_page, har):
 			utils.raise_on_cloudflare(ex)
 
 
+def get_hvd(*, id):
+	# Persistent url redirecting to the actual manifest at mps.lib.harvard.edu
+	manifest_url = f"https://nrs.lib.harvard.edu/{id}:MANIFEST:3"
+	output_folder = utils.make_output_folder("hvd", id)
+	# Image resources are JPEGs re-encoded by the image service, while PNGs are lossless
+	iiif.download_book_fast_v3(
+		manifest_url,
+		output_folder,
+		kind=iiif.ImageKind.SERVICE,
+		extension="png",
+	)
+
+
 def get_huntington(*, id, page):
 	id = id.replace('/', ':')
 	manifest_url = f"https://hdl.huntington.org/iiif/2/{id}/manifest.json"

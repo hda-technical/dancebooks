@@ -205,10 +205,11 @@ def download_page_fast_v2(
 	)
 
 
-def _get_image_url_v3(canvas, kind: ImageKind):
+def _get_image_url_v3(canvas, kind: ImageKind, *, extension):
+	body = canvas["items"][0]["items"][0]["body"]
 	match kind:
 		case ImageKind.RESOURCE:
-			image_url = canvas["items"][0]["items"][0]["body"]["id"]
+			image_url = body["id"]
 			# Image url has the following structure:
 			#
 			#     {base}/{region}/{size}/{rotation}/{quality}.{format}
@@ -220,13 +221,16 @@ def _get_image_url_v3(canvas, kind: ImageKind):
 			# Certain manifests (e. g. polona.pl ones) still provide `full/full` urls,
 			# which are rejected by their v3 image servers with HTTP 400.
 			return image_url.replace("/full/full/", "/full/max/")
+		case ImageKind.SERVICE:
+			service = body["service"][0]
+			# Image API v2 services embedded into v3 manifests might retain `@id` key
+			service_url = service.get("id") or service["@id"]
+			return f"{service_url}/full/max/0/default.{extension}"
 		case ImageKind.RENDERING:
 			for rendering in canvas.get("rendering", []):
 				if rendering.get("format", "").startswith("image/"):
 					return rendering["id"]
 			raise ValueError(f"Canvas {canvas['id']} has no image in rendering section")
-		case _:
-			raise NotImplementedError(f"{kind} is not supported for IIIF v3")
 
 
 def download_book_fast_v3(
@@ -244,8 +248,10 @@ def download_book_fast_v3(
 	API is documented here:
 	http://iiif.io/about/
 
-	`kind` selects the url each page is downloaded from (see ImageKind),
-	`extension` should match the format of the images served from there.
+	`kind` selects the url each page is downloaded from (see ImageKind).
+
+	`extension` is the format requested from the image service for ImageKind.SERVICE.
+	For other kinds it should match the format of the images served from there.
 	"""
 	manifest = utils.get_json(manifest_url, **rq_kvargs)
 	canvases = manifest["items"]
@@ -255,6 +261,6 @@ def download_book_fast_v3(
 		if os.path.isfile(output_filename):
 			print(f"Skip downloading existing page #{page:04d}")
 			continue
-		image_url = _get_image_url_v3(metadata, kind)
+		image_url = _get_image_url_v3(metadata, kind, extension=extension)
 		print(f"Downloading page #{page:04d} from {image_url}")
 		utils.get_binary(output_filename, image_url, **rq_kvargs)

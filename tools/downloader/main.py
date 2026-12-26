@@ -697,6 +697,16 @@ def us_hathitrust(id, from_page, to_page, har):
 
 
 @main.command()
+@click.option("--id", help="Id of the book to be downloaded (e. g. `URN-3:FHCL.HOUGH:16162467`)", required=True)
+def us_hvd(id):
+	"""
+	book from viewer.lib.harvard.edu
+	"""
+	import us
+	us.get_hvd(id=id)
+
+
+@main.command()
 @click.option("--id", help="Id of the book to be downloaded (e. g. `p15150coll3:15340`)", required=True)
 @click.option("--page", help="Zero based page number to be downloaded", required=False, default=0)
 def us_huntington(**kv):
