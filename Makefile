@@ -6,34 +6,17 @@ TOUCH_RELOAD_PRODUCTION := /var/run/uwsgi/$(NAME).reload
 DHPARAM_TESTING := /etc/nginx/conf/bib-test.hda.org.ru/dh_param.pem
 DHPARAM_PRODUCTION := /etc/nginx/conf/bib.hda.org.ru/dh_param.pem
 
-# per-checkout venv with the local package, layered over a shared venv with the dependencies
-SHARED_VENV ?= $(HOME)/env/dflt
-VENV := $(CURDIR)/.venv
-PURELIB := -c 'import sysconfig; print(sysconfig.get_path("purelib"))'
-
-# make validate -- --flag ...: pass goals after validate to the script, turning them into no-op targets
-ifeq (validate,$(firstword $(MAKECMDGOALS)))
-VALIDATE_ARGS := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
-$(eval $(VALIDATE_ARGS):;@:)
-endif
-
 
 init:
-	$(SHARED_VENV)/bin/pip install -r requirements.txt
-	$(SHARED_VENV)/bin/python -m venv $(VENV)
-	echo "import site; site.addsitedir('$$($(SHARED_VENV)/bin/python $(PURELIB))')" > \
-		"$$($(VENV)/bin/python $(PURELIB))/_shared_venv.pth"
-	$(VENV)/bin/pip install --no-deps -e .
+	pip install -r requirements.txt
+	pip install -e .
 
 debug: translations
-	$(VENV)/bin/python www/main.py
+	python www/main.py \
 
 test:
 	DANCEBOOKS_UNITTEST= \
-	$(VENV)/bin/python -m pytest -v tests
-
-validate:
-	$(VENV)/bin/python tools/validate.py $(VALIDATE_ARGS)
+	pytest -v tests
 
 translations:
 	pybabel -v -q compile -d www/translations
@@ -111,5 +94,4 @@ requirements.txt:
 .PHONY: \
     docs \
     init \
-    requirements.txt \
-    validate
+    requirements.txt
