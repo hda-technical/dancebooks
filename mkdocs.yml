@@ -20,6 +20,7 @@ nav:
     - Устройство архива с музыкой: music.md
     - Альбомы для исторических танцев: music_cds.md
   - Резервные копии: backups.md
+  - Known issues: issues.md
 
 plugins: []
 markdown_extensions:
