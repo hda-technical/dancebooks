@@ -176,6 +176,14 @@ _From an email forwarded by Dmitry Filimonov._
 >
 > 75706 Paris Cedex 13, France
 
+## 🇬🇧 The British Library, London { #BL }
+
+| Alias | Можно выкладывать | Каталог |
+| --- | --- | --- |
+| BL | ❓ | [catalogue.bl.uk](https://catalogue.bl.uk/)<br/>[searcharchives.bl.uk](https://searcharchives.bl.uk/) |
+
+_Hosting capability was not evaluated yet._
+
 ## 🇬🇧 Newcastle University Library { #NCL }
 
 | Alias | Можно выкладывать |
