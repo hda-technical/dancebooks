@@ -225,6 +225,7 @@ def extract_metadata_from_file(path):
 	* edition (integer)
 	* part (integer)
 	* keywords ([string])
+	* owner (string, bookkeepers joined with plus)
 	"""
 	basename = os.path.basename(path)
 	match = const.FILENAME_REGEXP.match(basename)
@@ -257,12 +258,13 @@ def extract_metadata_from_file(path):
 		for keyword in strip_split_list(keywords, ","):
 			if keyword.startswith("incomplete "):
 				result.incomplete = True
-				keyword = keyword[len("incomplete ")]
+				keyword = keyword.removeprefix("incomplete ")
 			# no else, as 'incomplete NLR copy' is a valid keyword
 			if keyword.endswith(" copy"):
-				for owner in config.parser.bookkeepers:
-					if keywords.startswith(owner):
-						result["owner"] = owner
+				# first word holds the owners: 'RSL+NLR copy', 'Georg Gutheil copy'
+				owners = keyword.removesuffix(" copy").split(" ")[0]
+				if set(owners.split("+")) <= config.parser.bookkeepers.keys():
+					result["owner"] = owners
 			else:
 				result["keywords"].add(keyword)
 	return result

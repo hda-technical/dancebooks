@@ -615,7 +615,7 @@ def validate_url(item, errors):
 		metadata = utils.extract_metadata_from_file(single_filename)
 
 		if (owners := metadata.get("owner")) is None:
-			errors.add(f"Owner specification expected for self-served url #{idx} [{url}], stored at [{single_filename}]")
+			errors.add(f"Owner specification expected for self-served url #{idx} [{single_url}], stored at [{single_filename}]")
 			continue
 		for owner in owners.split("+"):
 			owner_fullname = config.parser.bookkeepers.get(owner)

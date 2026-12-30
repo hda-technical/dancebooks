@@ -142,7 +142,8 @@ then touch the uwsgi reload file and ping `/ping`.
   - The library is listed in `parser.bookkeepers` in `configs/dancebooks.json`
     as `"ALIAS": "the :ALIAS:"` (e.g. `"BNF": "the :BNF:"`).
     Private owners have `null` instead and need no courtesy.
-  - The filename ends with `(ALIAS copy)` or `(Incomplete ALIAS copy)`.
+  - The filename ends with `(ALIAS copy)` or another form listed in `docs/bib/library.md`
+    under the `{ #filenames }` anchor.
   - The `note` contains `Courtesy of the :ALIAS:.`,
     rendered as a link to the library section.
     `tools/validate.py` checks the fullname is present in `note` for every self-served url,

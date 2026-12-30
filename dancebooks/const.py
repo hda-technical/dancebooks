@@ -180,6 +180,7 @@ META_INCOMPLETE = "incomplete"
 META_HAS_OWNER = "has_owner"
 
 # structured pattern for file basename
+# copy is 'OWNER[+OWNER...] [qualifier] copy', optionally prefixed by 'incomplete '
 METADATA_PATTERN = r"(?:incomplete|[\w\s\-\&\+\.']+ copy)"
 FILENAME_REGEXP = re.compile(
 	# year: digits can be replaced by dashes

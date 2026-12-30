@@ -43,3 +43,19 @@ def test_parse_file_size():
 	for value in ["", "MB", "1.5 parsecs", "-1MB"]:
 		with pytest.raises(ValueError):
 			utils.parse_file_size(value)
+
+
+@pytest.mark.parametrize(
+	"basename, owner, incomplete",
+	[
+		("[1895, fr] Guide du cotillon (Georg copy).pdf", "Georg", False),
+		("[1895, fr] Guide du cotillon (incomplete Gillavert copy).pdf", "Gillavert", True),
+		("[1895, ru] Title (Georg Gutheil copy).pdf", "Georg", False),
+		("[1885, ru] Author - Title (RSL+NLR copy).pdf", "RSL+NLR", False),
+		("[1709, en] Author - Title (Bodleian copy).pdf", None, False),
+	],
+)
+def test_extract_owner_from_file(basename, owner, incomplete):
+	metadata = utils.extract_metadata_from_file(basename)
+	assert metadata.get("owner") == owner
+	assert metadata.incomplete == incomplete
