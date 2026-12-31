@@ -49,6 +49,13 @@ def make_transcription_renderer():
 	renderer.inlinePatterns.register(MarkdownHyphen(), name="hyphen", priority=-6)
 	renderer.inlinePatterns.register(MarkdownGuess(), name="guess", priority=-7)
 
+	renderer.parser.blockprocessors.deregister("olist")
+	renderer.parser.blockprocessors.register(
+		NumberedListProcessor(renderer.parser),
+		name="numbered_list",
+		# the priority of the stock olist processor
+		priority=40,
+	)
 	renderer.parser.blockprocessors.deregister("hashheader")
 	renderer.parser.blockprocessors.register(
 		WrappedHashHeaderProcessor(renderer.parser),
@@ -280,6 +287,43 @@ class MarkdownAlignRight(markdown.blockprocessors.BlockProcessor):
 		#Consider current block as processed
 		#This might be not the desired behaviour
 		return True
+
+
+class NumberedListProcessor(markdown.blockprocessors.OListProcessor):
+	"""
+	Keeps the numbers of ordered list items as they are typed,
+	setting `value` on every item breaking the sequence.
+	"""
+	def run(self, parent, blocks):
+		markers = [
+			m.group(1)
+			for line in blocks[0].split("\n")
+			if (m := self.CHILD_RE.match(line))
+		]
+		sibling = self.lastChild(parent)
+		if sibling is not None and sibling.tag in self.SIBLING_TAGS:
+			lst = sibling
+		elif parent.tag in self.SIBLING_TAGS:
+			lst = parent
+		else:
+			lst = None
+		known_items = 0 if lst is None else len(lst)
+
+		super().run(parent, blocks)
+
+		if lst is None:
+			lst = self.lastChild(parent)
+		if lst.tag != self.TAG:
+			return
+		expected = 1
+		for li in lst[:known_items]:
+			expected = int(li.get("value", expected)) + 1
+		for li, marker in zip(lst[known_items:], markers, strict=True):
+			# bullets mixed into an ordered list continue the sequence
+			number = int(marker[:-1]) if marker[-1] == "." else expected
+			if number != expected:
+				li.set("value", str(number))
+			expected = number + 1
 
 
 class WrappedHashHeaderProcessor(markdown.blockprocessors.BlockProcessor):

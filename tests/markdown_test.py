@@ -129,6 +129,89 @@ def test_combinations():
 	assert render(input) == '<h3>Hyphenated multiline header with multi-lingual gu[es]ses</h3>'
 
 
+def test_ordered_list():
+	# sequential numbering needs no extra markup
+	input = "\n".join([
+		"1. One",
+		"2. Two",
+	])
+	assert render(input) == "\n".join([
+		"<ol>",
+		"<li>One</li>",
+		"<li>Two</li>",
+		"</ol>",
+	])
+
+	# repeated and skipped numbers are kept as typed
+	input = "\n".join([
+		"11. Eleven",
+		"12. Twelve",
+		"12. Twelve again",
+		"13. Thirteen",
+		"15. Fifteen",
+	])
+	assert render(input) == "\n".join([
+		"<ol>",
+		'<li value="11">Eleven</li>',
+		"<li>Twelve</li>",
+		'<li value="12">Twelve again</li>',
+		"<li>Thirteen</li>",
+		'<li value="15">Fifteen</li>',
+		"</ol>",
+	])
+
+	# items separated by blank lines belong to the same list
+	input = "\n".join([
+		"1. One",
+		"",
+		"3. Three",
+		"",
+		"4. Four",
+	])
+	assert render(input) == "\n".join([
+		"<ol>",
+		"<li>",
+		"<p>One</p>",
+		"</li>",
+		'<li value="3">',
+		"<p>Three</p>",
+		"</li>",
+		"<li>",
+		"<p>Four</p>",
+		"</li>",
+		"</ol>",
+	])
+
+	# nested lists are numbered independently
+	input = "\n".join([
+		"1. One",
+		"    1. Nested one",
+		"    3. Nested three",
+		"3. Three",
+	])
+	assert render(input) == "\n".join([
+		"<ol>",
+		"<li>One<ol>",
+		"<li>Nested one</li>",
+		'<li value="3">Nested three</li>',
+		"</ol>",
+		"</li>",
+		'<li value="3">Three</li>',
+		"</ol>",
+	])
+
+	input = "\n".join([
+		"* Bullet",
+		"* Another bullet",
+	])
+	assert render(input) == "\n".join([
+		"<ul>",
+		"<li>Bullet</li>",
+		"<li>Another bullet</li>",
+		"</ul>",
+	])
+
+
 def test_library():
 	rd = md.make_note_renderer({"id": {}})
 	output = rd.convert("Courtesy of the :BNF:")
