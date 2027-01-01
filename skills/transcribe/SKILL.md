@@ -95,6 +95,21 @@ which scans carry text, which are plates, music, contents, blanks or fold-outs,
 where the page numbering starts and where it has gaps.
 The map decides what is read, and it catches a missing or misbound leaf early.
 
+Pages set in two columns are cut into columns: run the script again,
+naming the two-column pages of the map.
+
+```
+python SKILL/scripts/prepare_pages.py "<source>.pdf" <workdir> --columns 2,3,8-10
+```
+
+Every column then stands for a page in all the later steps:
+`pages/p-NNN-1.jpg` and `pages/p-NNN-2.jpg` replace `pages/p-NNN.jpg`, which moves to `full/`,
+and the readers write `lines/p-NNN-K.txt`.
+Look at the top and the bottom of every column image before giving it to a reader.
+The script finds the columns by the rule between them,
+and a worn rule or a headline across the columns makes it cut them short or too tall.
+Pass `--rows NNN:TOP-BOTTOM` for such a page.
+
 ### 4. Get independent readings
 
 Every task needs at least one reading of the scans that is independent of the transcription:
@@ -141,7 +156,7 @@ When that happens, update the skill before finishing the task:
 
 | Script | Purpose |
 | ------ | ------- |
-| `scripts/prepare_pages.py` | PDF → page images, enlarged halves, contact sheets |
+| `scripts/prepare_pages.py` | PDF → page images (one per column for two-column pages), enlarged halves, contact sheets |
 | `scripts/segment_lines.py` | Counts and locates the printed lines of every page |
 | `scripts/align_lines.py` | Moves line breaks from a reading onto a transcription, lists disagreements |
 | `scripts/merge_reviews.py` | One table of the disagreements found by several readers |

@@ -55,6 +55,8 @@ page_numbers = {}
 uncertain = []
 for path in sorted(glob.glob(os.path.join(args.readings, "p-*.txt"))):
 	page = os.path.basename(path)[2:-4]
+	# p-NNN-K.txt is column K of scan NNN (see prepare_pages.py)
+	scan = page.partition("-")[0]
 	for idx, line in enumerate(open(path, encoding="utf-8").read().split("\n")):
 		line = line.rstrip()
 		if not line:
@@ -63,7 +65,7 @@ for path in sorted(glob.glob(os.path.join(args.readings, "p-*.txt"))):
 			uncertain.append((page, idx, line))
 			line = line.replace("{?}", "")
 		if line.startswith("#N"):
-			page_numbers[page] = line[2:].strip()
+			page_numbers[scan] = line[2:].strip()
 			continue
 		if line.startswith(("#S", "#C", "#X")):
 			continue
@@ -74,7 +76,7 @@ for path in sorted(glob.glob(os.path.join(args.readings, "p-*.txt"))):
 		para = line.startswith("#P")
 		if head or para:
 			line = line[2:].strip()
-		main_lines.append({"page": page, "idx": idx, "text": line, "head": head, "para": para})
+		main_lines.append({"page": page, "scan": scan, "idx": idx, "text": line, "head": head, "para": para})
 
 awords = []
 footrefs = []
@@ -82,8 +84,8 @@ pending = None
 prev_page = None
 for L in main_lines:
 	toks = L["text"].split()
-	new_page = L["page"] != prev_page
-	prev_page = L["page"]
+	new_page = L["scan"] != prev_page
+	prev_page = L["scan"]
 	for ti, t in enumerate(toks):
 		last = ti == len(toks) - 1
 		if FOOTREF.match(t.rstrip(",.;:")) and pending is None:
@@ -95,13 +97,13 @@ for L in main_lines:
 			w = {
 				"text": "", "inner": [], "after": False, "page": L["page"], "line": L["idx"],
 				"para": L["para"] and ti == 0, "head": L["head"],
-				"newpage": (L["page"], "before") if (new_page and ti == 0) else None,
+				"newpage": (L["scan"], "before") if (new_page and ti == 0) else None,
 			}
 		else:
 			w = pending
 			pending = None
 			if new_page and ti == 0:
-				w["newpage"] = (L["page"], "inside")
+				w["newpage"] = (L["scan"], "inside")
 		marker = None
 		if last and t.endswith("-"):
 			marker, t = "[-]", t[:-1]
@@ -266,7 +268,7 @@ for n, it in enumerate(items):
 	cur_line += text.count("\n") + sep.count("\n")
 for r in review:
 	r["fileline"] = owords[min(r["i1"], len(owords) - 1)]["lineno"]
-	r["bookpage"] = page_numbers.get(r["page"], "—")
+	r["bookpage"] = page_numbers.get(r["page"].partition("-")[0], "—")
 open(args.output, "w", encoding="utf-8").write("".join(out))
 
 # ---------------------------------------------------------------- checks

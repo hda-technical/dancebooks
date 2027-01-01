@@ -8,11 +8,13 @@ import argparse
 import glob
 import json
 import os
+import re
 import statistics
 
 from PIL import Image
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".ppm", ".pbm")
+COLUMN_NAME = re.compile(r"p-\d+-\d+\.txt")
 
 
 def page_images(pages_dir):
@@ -80,7 +82,9 @@ def reading_lines(path):
 	"""Returns [(index, line)] of the reading lines standing for printed lines (all but `#X`)."""
 	with open(path, encoding="utf-8") as file:
 		lines = file.read().split("\n")
-	return [(idx, line) for idx, line in enumerate(lines) if line.strip() and not line.startswith("#X")]
+	# the page number stands outside the column crops made by prepare_pages.py
+	skipped = ("#X", "#N") if COLUMN_NAME.fullmatch(os.path.basename(path)) else ("#X",)
+	return [(idx, line) for idx, line in enumerate(lines) if line.strip() and not line.startswith(skipped)]
 
 
 def main():

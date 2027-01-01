@@ -7,6 +7,12 @@ giving each subagent its own list of pages (8-10 pages work well).
 The format of the output files is what the scripts of this skill consume, so keep it as is.
 Do not name the existing transcription in the brief: a reader who can find it will use it.
 
+For a source cut into columns (`prepare_pages.py --columns`) adapt the _Inputs_ and _Output_ sections:
+the unit is the column `p-NNN-K`, the whole page lies in `full/p-NNN.jpg`
+and serves for the layout and the page number only,
+and the `#N` line goes into the file of the left column.
+A page number standing above the columns is not on the column images.
+
 ---
 
 # Task: line-by-line reading of scanned pages of <a printed book / a manuscript>
