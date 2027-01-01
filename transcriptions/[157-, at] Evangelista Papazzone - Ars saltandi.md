@@ -495,7 +495,7 @@ Bot.^e^ 5. Con prima Capriola
 piè, mezza battuta, e
 contratempi doppij, &
 fioretti due inanti & due
-in dietro сon Capriola.
+in dietro con Capriola.
 
 {21r}
 Bot.^e^ 5. In gallon con due

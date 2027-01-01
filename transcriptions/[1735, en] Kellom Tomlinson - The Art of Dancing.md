@@ -4066,7 +4066,7 @@ there, the remaining half is continued, by putting down the right
 Heel and Toe of the left Foot, which at first begun upon the
 {95} Heel, as the right did upon the Toe, about which Time the Feet
 are changed, as we have observed; that is, the right, which was
-stepp'd or сast into the fifth Position behind, is now first, and the
+stepp'd or cast into the fifth Position behind, is now first, and the
 left last, concluding with both Feet flat on the Floor, the Presence
 of the Body being to the upper End of the Room, as at commen[-]
 cing[[See the first Figure in Plate XI. And, if beginning with the left Foot, see the first Figure in Plate XV, and the first and second Figures in Plate XI]].

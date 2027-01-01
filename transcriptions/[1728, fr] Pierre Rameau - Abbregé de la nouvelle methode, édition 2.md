@@ -357,7 +357,7 @@ raison du côté droit de la ligue.
 
 Le troisiéme, est une position en[-]
 tiere, qui est la premiere, les deux
-talons près l'un de l'autre, & les deuх
+talons près l'un de l'autre, & les deux
 pointes en dehors.
 
 Le quatriéme, est la deuxiéme po[-]
@@ -678,7 +678,7 @@ laisser tomber sur l’autre: ce qui s’ap[-]
 pelle un Jetté.
 
 Le 4^e^. est plie & sauter sur le mê[-]
-me pied en avanҫant.
+me pied en avançant.
 
 Le 5^e^. est plier & sauter des deux
 pieds à la fois en avant, comme à
@@ -931,7 +931,7 @@ si des autres.
     Fleurets._
 
 ON distingue deux Pas de Bou[-]
-rée; sҫavoir le Pas de Bourée
+rée; sçavoir le Pas de Bourée
 à deux mouvemens, qui est l’ancien,
 & il est composé d’un demi-Coupé,
 d’un demi-Jetté qui fait le troisiéme
@@ -965,14 +965,14 @@ Il y a encore un autre Pas qui est à
 la fin des Tables; que l’on appelle Pas
 de Bourée doublé ou Pas de Bourée
 vîte; & il est composé de quatre Pas,
-sҫavoir le premier un demi-Coupé &
+sçavoir le premier un demi-Coupé &
 deux Pas marchez sur la pointe des
 pieds, & le quatriéme un demi-Jetté;
 ce qui finit les quatre Pas, dont il est
 composé.
 
 Mais comme je suppose que ceux
-qui feront usage de Livre, sҫavent
+qui feront usage de Livre, sçavent
 danser, une plus longue explication
 deviendroit autant ennuieuse qu’inu[-]
 tile; de plus il y a dans chaque quar[-]
@@ -988,7 +988,7 @@ rir une plus parfaite connoissance.
 CE Pas est proprement un tems
 qui se fait sur les deux pieds,
 ou sur un. J’en remarque trois diffe[-]
-rens: sҫavoir, pirouetter sur un pied,
+rens: sçavoir, pirouetter sur un pied,
 tandis que l’autre jambe circule: pi[-]
 rouetter sur les deux pieds, & pi[-]
 rouetter sauter.
@@ -1031,7 +1031,7 @@ tre-tems, Pas graves, & autres qui
 se mêlent quelquefois dans le Me[-]
 nuet ordinaire: ce qui fait un fort bon
 effet, & y donne la grace & l’enjouë[-]
-ment, sur tout lorsqu’on sҫait les pla[-]
+ment, sur tout lorsqu’on sçait les pla[-]
 cer à propos.
 
 ### {59} CHAPITRE XII.
@@ -1114,17 +1114,17 @@ ter sur un pied, tandis que l’autre se
 passe devant.
 
 Le quatrieme est plier & sauter en
-avanҫant devant, ce qui doit être en[-]
+avançant devant, ce qui doit être en[-]
 tendu qu’à la place de la demie po[-]
 sition, c’est ce demi Pas qui fait con[-]
 noître que l’on prend son mouve[-]
 ment à une place pour sauter plus loin
 en avant: & c’est la difference qu’il
 y a de sauter en place, ou de sauter
-en avanҫant.
+en avançant.
 
 {74} Le cinquieme est plier & sauter
-des deux pieds à la fois en avanҫant.
+des deux pieds à la fois en avançant.
 
 Le sixiéme est le contre-tems dans
 son entier, parce qu’il est composé
@@ -1150,7 +1150,7 @@ thode avec facilité.
 ### _Des Pas de Sissonne._
 
 QUoique ce Pas soit connu de
-tous ceux qui sҫavent danser,
+tous ceux qui sçavent danser,
 le changement que j’y fais pour l’ex[-]
 primer au vrai, m’engage de don[-]
 ner une explication sur la forme de
