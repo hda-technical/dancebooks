@@ -71,6 +71,14 @@ Known false alarms of the comparison:
   with the author's `[[...]]` notes of the transcription yourself.
 - Text outside the page flow (an engraved leaf, a bookplate) is in no reading.
   Read it yourself before opening that part of the transcription.
+- An italic word divided between two lines comes back from a reader as two spans
+  (`_фан-_` / `_данго_`): the place is listed, and its line break is missing in `wrapped.md`,
+  although nothing differs.
+
+The comparison looks at letters and punctuation only, not at the emphasis.
+When the transcription marks italic, have the readers mark all of it
+(the brief template asks for personal names only),
+and compare the `_..._` spans of every reading with those of the transcription yourself.
 
 ## 4. Settle every place by the print
 

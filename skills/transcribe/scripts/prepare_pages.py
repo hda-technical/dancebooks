@@ -78,6 +78,18 @@ def upright_runs(dark):
 	return [longest_run([data[y * w + x] for y in range(h)], gap=3) for x in range(w)]
 
 
+def whole_lines(dark, box, limit=0.015):
+	"""Grows the box up and down to the nearest blank row: a rule may end in the middle of a line."""
+	w, h = dark.size
+	rows = profile(dark.crop((box[0], 0, box[2], h)), 1)
+	top, bottom = box[1], box[3]
+	while top > 0 and box[1] - top < limit * h and rows[top] > 1:
+		top -= 1
+	while bottom < h and bottom - box[3] < limit * h and rows[bottom - 1] > 1:
+		bottom += 1
+	return (box[0], top, box[2], bottom)
+
+
 def column_boxes(image, rows=None):
 	"""Returns the boxes of the left and the right column and the kind of the gutter found."""
 	w, h = image.size
@@ -95,7 +107,8 @@ def column_boxes(image, rows=None):
 		top, bottom = rows or (pieces[0][0], pieces[-1][1])
 		left = max((x for x in rules if x < rule - 20), default=-6)
 		right = min((x for x in rules if x > rule + 20), default=w + 5)
-		return [(left + 3, top + 4, rule - 5, bottom - 3), (rule + 6, top + 4, right - 2, bottom - 3)], "rule"
+		boxes = [(left + 3, top + 4, rule - 5, bottom - 3), (rule + 6, top + 4, right - 2, bottom - 3)]
+		return [whole_lines(dark, box) for box in boxes], "rule"
 	columns = profile(dark, 0)
 	start, end = longest_run([columns[x] <= 0.005 * h for x in range(lo, hi)], gap=0)
 	middle = lo + (start + end) // 2
