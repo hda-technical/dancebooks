@@ -74,12 +74,12 @@ According to Arbeau's descriptions, there are a number of respects in which pava
 
 ### I. Dance
 
-1.  Arbeau, Thoinot. Orchesography (Langres, 1589), facsimile reprint by Forni Editore, Bologna, N.D.
-2.  Arbeau, Thoinot. Orchesography (Langres, 1589), translated by Mary Stewart Evans, Kamin Dance Pub., 1948, reprinted by Dover Pub., New York, 1967; and by C. W. Beaumont, 1925, reprinted by Dance Horizons, New York, 1968.
-3.  Cunningham, James P. Dancing in the Inns of Court, Jordan & Sons, Ltd., London, 1965. (Transcriptions of dance manuscripts included as appendices.)
-4.  Dolmetsch, Mabel. Dances of England and France from 1450 to 1600, Routledge and K. Paul, London, 1949; reprinted by Da Capo Press. New York, 1975
-5.  Negri, Cesare. Le Gratie D'Amore (Milan, 1602), facsimile reprint by Broude Brothers Ltd., New York, 1969. and by Forni Editore, Bologna, 1969.
-6.  Wood, Melusine. Historical Dances, Twelfth to Nineteenth Century, 1952, reprinted by Imperial Society of Teachers of Dancing, London, 1972.
+1. Arbeau, Thoinot. Orchesography (Langres, 1589), facsimile reprint by Forni Editore, Bologna, N.D.
+2. Arbeau, Thoinot. Orchesography (Langres, 1589), translated by Mary Stewart Evans, Kamin Dance Pub., 1948, reprinted by Dover Pub., New York, 1967; and by C. W. Beaumont, 1925, reprinted by Dance Horizons, New York, 1968.
+3. Cunningham, James P. Dancing in the Inns of Court, Jordan & Sons, Ltd., London, 1965. (Transcriptions of dance manuscripts included as appendices.)
+4. Dolmetsch, Mabel. Dances of England and France from 1450 to 1600, Routledge and K. Paul, London, 1949; reprinted by Da Capo Press. New York, 1975
+5. Negri, Cesare. Le Gratie D'Amore (Milan, 1602), facsimile reprint by Broude Brothers Ltd., New York, 1969. and by Forni Editore, Bologna, 1969.
+6. Wood, Melusine. Historical Dances, Twelfth to Nineteenth Century, 1952, reprinted by Imperial Society of Teachers of Dancing, London, 1972.
 
 This work also benefitted immeasurably from both the general instruction in dance reconstruction and specific advice on the pavan and alman provided by Dr. Ingrid Brainard, Director of the Cambridge Court Dancers, Cambridge, Massachusetts
 
@@ -87,25 +87,25 @@ This work also benefitted immeasurably from both the general instruction in danc
 
 ### A. Manuscripts
 
-1.  Trinity College, Dublin. Ms. D 3.30, The Dallis Lute Book c. 1583.
-2.  Nottingham University Library, Francis Willoughby's Lute Book, c. 1585.
-3.  Cambridge, Fitzwilliam Museum. Mug. Ms. 32.G29, The Fitzwilliam Virginal Book, c. 1609-1619.
-4.  British Museum, Royal Music Library. Ms. 23.1.4, Benjamin Cosyn's Virginal Book, c. 1605-1622.
-5.  Cambridge University Library. Ms. Dd 2.11, 17th century.
-6.  Royal College of Music. Ms. 1119, The "Buggins" Ms., no. 2, c. 1670.
+1. Trinity College, Dublin. Ms. D 3.30, The Dallis Lute Book c. 1583.
+2. Nottingham University Library, Francis Willoughby's Lute Book, c. 1585.
+3. Cambridge, Fitzwilliam Museum. Mug. Ms. 32.G29, The Fitzwilliam Virginal Book, c. 1609-1619.
+4. British Museum, Royal Music Library. Ms. 23.1.4, Benjamin Cosyn's Virginal Book, c. 1605-1622.
+5. Cambridge University Library. Ms. Dd 2.11, 17th century.
+6. Royal College of Music. Ms. 1119, The "Buggins" Ms., no. 2, c. 1670.
 
 ### B. Printed Editions
 
-1.  Pierre Phalese and Jean Bellere, Hortulus Citharae, Antwerp, 1570.
-2.  Pierre Phalese and Jean Bellere, Liber Primus Leviorum Carminum. . . ,Louvain, 1571.
-3.  Bernard Schmid, Einer neuen kunstlichen Tabulature auff Orgel und Instrument, Strassburgh, 1577.
-4.  Anthony Holborne, The Cittharn Schoole, London, 1597.
-5.  Thomas Morley, The First Booke of Consort Lessons, London, 1599.
+1. Pierre Phalese and Jean Bellere, Hortulus Citharae, Antwerp, 1570.
+2. Pierre Phalese and Jean Bellere, Liber Primus Leviorum Carminum. . . ,Louvain, 1571.
+3. Bernard Schmid, Einer neuen kunstlichen Tabulature auff Orgel und Instrument, Strassburgh, 1577.
+4. Anthony Holborne, The Cittharn Schoole, London, 1597.
+5. Thomas Morley, The First Booke of Consort Lessons, London, 1599.
 
 ### C. Books and Articles
 
-1.  Ward, John M., The Dublin Virginal Manuscript, Wellesley Edition no. 3, Wellesley College, Massachusetts, 1954.
-2.  Ward, John M., "Music for 'A Handful of Pleasant Delites'", Journal of the American Musicological Society (JAMS) X, 1957, pp. 151-180.
+1. Ward, John M., The Dublin Virginal Manuscript, Wellesley Edition no. 3, Wellesley College, Massachusetts, 1954.
+2. Ward, John M., "Music for 'A Handful of Pleasant Delites'", Journal of the American Musicological Society (JAMS) X, 1957, pp. 151-180.
 
 ### 1. Quadran Pavan
 

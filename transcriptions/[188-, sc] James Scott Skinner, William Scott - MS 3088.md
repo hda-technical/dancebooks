@@ -184,7 +184,7 @@ The top and third couples face each other, and the second and fourth couples fac
 1. Top and opposite couples right and left
 2. ladies chain, grand square[[This part of the figure is performed by the four couples at the same time.]].
 
-Top and bottom couples ab — cd advance to centre i — chassez to i —  chassez to s, and regain places;  the side couples efgh — chassez to o — chassez to p to i and again to places. O at corners means lady, ◇ means gentlemen.
+Top and bottom couples ab — cd advance to centre i — chassez to i — chassez to s, and regain places; the side couples efgh — chassez to o — chassez to p to i and again to places. O at corners means lady, ◇ means gentlemen.
 
 ### {21} Coulon's, or double quadrille
 
@@ -407,6 +407,6 @@ It may be remarked that when the couples reach top and bottom of the dance they 
 
 ### [[This is intended as a respite from the more violent dances - It also affords a chance for the promenaders using their conversional powers.]]Promenade dance
 
-1. Lady and gentleman walk down centre (gentleman giving arm) & up again 
+1. Lady and gentleman walk down centre (gentleman giving arm) & up again
 2. Walk down backwards, while second lady and gentleman follow lady on gentleman's arm. Second couple walk backwards & first follow.
 3. Poussette.

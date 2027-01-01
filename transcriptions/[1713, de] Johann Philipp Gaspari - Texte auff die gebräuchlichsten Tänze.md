@@ -33,160 +33,160 @@ Mienen insonders Hochgeehrten Herren und Jungfrauen.
 ### Edle, Hoch Ehr- und Tugend-belobte:
 
 DAß DENENSELBEN dieses ge[-]
-ringe Werckgen dedicire, bin durch 
+ringe Werckgen dedicire, bin durch
 mein Devoir sowohl gegen Diesel[-]
 ben, als auch Dero hochgeliebtesten
 Eltern, deren sonderbare Affection gegen
 mich nicht gnugsam zu rühmen weiß, und wel[-]
 che auch iederzeit sonderbare Inclination ge[-]
-gen das Tantzen un Regard IHRER an sich 
-haben spüren lassen, instigiret worden. Rur 
+gen das Tantzen un Regard IHRER an sich
+haben spüren lassen, instigiret worden. Rur
 bethaure, daß nicht etwas wichtigers habe of[-]
 feriren können, indem SIE mehr als Gegen[-]
 wärtiges meritiren. Dieweilen aber versi[-]
-chert lebe, daß DIESELBEN mit diesem 
-schlechten Werckgen content seyn, und mehr 
-auff mein Unterwinden, als eine grosse Arbeit 
-sehen werden, so habe um so vielmehr Ursache, 
-Dero Benevolentz fernerweit zu rühmen, und 
-mich stets dahin zu bestreben, wie ich unabläßig 
-verbleiben möge 
+chert lebe, daß DIESELBEN mit diesem
+schlechten Werckgen content seyn, und mehr
+auff mein Unterwinden, als eine grosse Arbeit
+sehen werden, so habe um so vielmehr Ursache,
+Dero Benevolentz fernerweit zu rühmen, und
+mich stets dahin zu bestreben, wie ich unabläßig
+verbleiben möge
 
 DERO
 
-Leipzig, d.26. Jan. 1713, 
+Leipzig, d.26. Jan. 1713,
 
->> Dienstei gebenster 
+>> Dienstei gebenster
 
->> AUTOR. 
+>> AUTOR.
 
-### {Page} Broßgünstiger Leser: 
+### {Page} Broßgünstiger Leser:
 
-ICh hätte billig bey mir anstehen sollen, 
+ICh hätte billig bey mir anstehen sollen,
 ehe ich mich unterfangen, gegenwärti[-]
-ge schlechte Blätter der galanten 
-Welt vor Augen zu stellen, indem ja bekant, daß 
-auch der allerpolitesten Leute Arbeit von denen 
-Momis pfleget censiret zu werden. Alleine 
-dessen ungeacht habe ich dennoch, von meinem 
-mir einmal vorgesetzten Propos mich nicht 
+ge schlechte Blätter der galanten
+Welt vor Augen zu stellen, indem ja bekant, daß
+auch der allerpolitesten Leute Arbeit von denen
+Momis pfleget censiret zu werden. Alleine
+dessen ungeacht habe ich dennoch, von meinem
+mir einmal vorgesetzten Propos mich nicht
 abschreckenlassen, sondern lebe der guten Hoff[-]
 nung, es werde dieses schlechte Werckgen den[-]
-noch seinen gewünschten Endzweck erreichen. 
-Rachdem ich eine geraume Zeit her bey meiner 
-Information im Tantzen observiret, wie daß 
-dene meisten Scholaren, sonderlich der Jugend, 
-die Cadence über alle massen schwer gefallen, 
-daß auch wol Jahr und Tag vorbey gestrichen, 
-ehe mancher nur einen kleinen Vorschmack, will 
+noch seinen gewünschten Endzweck erreichen.
+Rachdem ich eine geraume Zeit her bey meiner
+Information im Tantzen observiret, wie daß
+dene meisten Scholaren, sonderlich der Jugend,
+die Cadence über alle massen schwer gefallen,
+daß auch wol Jahr und Tag vorbey gestrichen,
+ehe mancher nur einen kleinen Vorschmack, will
 {6} nicht sagen, die völlige Cadence erlernen kön[-]
 en, ungeacht es ihnen doch an fideler Infor[-]
-mation nicht manquiret hat. Ob nun wol 
-von berühmten Maitres de Dance, als von 
-Mons. Paschen sel. Mons. Beeren und andern 
-mehr, von der Tantz-Kunst unterschiedene 
-Bücher sind heraus gegeben worden, welche 
-auch gar wohl meritiren, daß sie von einem 
-Liebhaber des Tantzens mögen gelesen werden; 
-so sind doch solche Bücher mehr vor erwachsene 
-und grosse Leute, als vor Kinder, geschrieben. 
+mation nicht manquiret hat. Ob nun wol
+von berühmten Maitres de Dance, als von
+Mons. Paschen sel. Mons. Beeren und andern
+mehr, von der Tantz-Kunst unterschiedene
+Bücher sind heraus gegeben worden, welche
+auch gar wohl meritiren, daß sie von einem
+Liebhaber des Tantzens mögen gelesen werden;
+so sind doch solche Bücher mehr vor erwachsene
+und grosse Leute, als vor Kinder, geschrieben.
 Wann dann die Cadence eines von den prin[-]
-cipalsten Stücken im Tantzen ist, ohne welche 
-das Tantzen nichts heist, ob man auch noch so 
+cipalsten Stücken im Tantzen ist, ohne welche
+das Tantzen nichts heist, ob man auch noch so
 nette und sauber tantzen könte: Als bin ich in[-]
 stigiret worden, denen in der Music Unerfahr[-]
-nen, sonderlich aber der Jugend zum Besten, 
-solches Tractätgen heraus zu geben; da ich 
-denn auff derer gebräuchlichsten Täntze Texte 
+nen, sonderlich aber der Jugend zum Besten,
+solches Tractätgen heraus zu geben; da ich
+denn auff derer gebräuchlichsten Täntze Texte
 colligiret, darinnen die Syllben, soviel in ied[-]
 weden Tantz ein Pas (verstehe ein Pas compo[-]
-se) machen, abgetheilet. Zwar sind solche 
-{7} Texte meistentheils schon bekant, zumal auff 
-Menuét, Passepied, l’Anjou &c. Allein ich 
-habe solche mit allem Fleiß behalten: Denn es 
-nicht auff die Sauberkeit der Verse, sondern 
-bloß auff die Cadence angesehen ist. Und 
-zweifele ich nicht, wenn sich ein Tantzliebender 
-solche Texte wird bekant machen, daß er ieden 
+se) machen, abgetheilet. Zwar sind solche
+{7} Texte meistentheils schon bekant, zumal auff
+Menuét, Passepied, l’Anjou &c. Allein ich
+habe solche mit allem Fleiß behalten: Denn es
+nicht auff die Sauberkeit der Verse, sondern
+bloß auff die Cadence angesehen ist. Und
+zweifele ich nicht, wenn sich ein Tantzliebender
+solche Texte wird bekant machen, daß er ieden
 nach seiner Melodie singen kan, die Caden[-]
-ce noch einmal so bald sich imprimiren wird. 
+ce noch einmal so bald sich imprimiren wird.
 Ferner habe ich auch vor die Tantze-liebende Ju[-]
-gend etliche leichte Fragen vom Tantzen mit 
+gend etliche leichte Fragen vom Tantzen mit
 beygefüget, welche im Tantzen wohl zu obser[-]
-viren sind, weilen stets die Erfahrung lehret, 
+viren sind, weilen stets die Erfahrung lehret,
 daß sich mancher sehr simpel im Tantzen anstel[-]
-let, zumal wenn er auff einer Hochzeit, Ball, oder 
+let, zumal wenn er auff einer Hochzeit, Ball, oder
 anderer honetten Assemblée sich soll sehen las[-]
-sen. Und hätte ich noch wol mehr als tausend 
-nützliche Fragen vom Tantzen hieher setzen 
+sen. Und hätte ich noch wol mehr als tausend
+nützliche Fragen vom Tantzen hieher setzen
 können, wo es die Noth erfordert; allein wei[-]
-len mein Propos nicht ist, ein grosses Werck zu 
- schreiben, dannenhero mögen diese wenige 
-Fragen genun seyn. Wer ein mehrers von 
+len mein Propos nicht ist, ein grosses Werck zu
+ schreiben, dannenhero mögen diese wenige
+Fragen genun seyn. Wer ein mehrers von
 {8} der wahren Tantz-Kunst verlanget, der lese ob[-]
-gedachten Mons. Paschens Seel. Beschreibung 
-von der wahren Tantz-Kunst, wie auch Mons. 
-Beers seine heraus-gegebene Bücher von der 
-wahren Tantz-Kunst; worans ihm die Augen 
-ziemlicher massen werden geöffnet werden. 
-Daß ich meinen Namen verschwiegen, ist zu 
-dem Ende geschehen, weilen ich keine Gloair 
+gedachten Mons. Paschens Seel. Beschreibung
+von der wahren Tantz-Kunst, wie auch Mons.
+Beers seine heraus-gegebene Bücher von der
+wahren Tantz-Kunst; worans ihm die Augen
+ziemlicher massen werden geöffnet werden.
+Daß ich meinen Namen verschwiegen, ist zu
+dem Ende geschehen, weilen ich keine Gloair
 dadurch mir zu machen suche. Ich will in[-]
 zwischen, als ein Apelles, hinter der Taffel ste[-]
-hen, und die Momos nach Belieben von 
-diesem leichten Papir urtheilen 
-lassen. Lebe wohl! 
+hen, und die Momos nach Belieben von
+diesem leichten Papir urtheilen
+lassen. Lebe wohl!
 
 ### {Page} I.
 
 ### Von der Cadence.
 
-NB.1. WAs in der Music der Tact heist, das 
+NB.1. WAs in der Music der Tact heist, das
 heist im Tantzen die Cadence: Dan[-]
 nenhero ist ein gutes und scharffes Ge[-]
-hör im Tantzen höchst-nöthig. 
+hör im Tantzen höchst-nöthig.
 
-NB.2. In allen Täntzen muß man observiren, daß 
+NB.2. In allen Täntzen muß man observiren, daß
 Composition (die Zusammensetzung) der Schritte nie[-]
-mals über die dritte Zahl schreitet; und wenn auch eine 
-Zeit von vier Theilen darzu genommen wird, so kommen 
-doch nur drey Pas simples heraus, die drey Pas simples 
-nun machen mir zusammen ein Pas compose; dahero 
-der Tripel, welcher so viel heist, als wenn ich 1.2.3. zehle, 
-dem Tantzen weit natürlicher ist, als die Zeit von vier 
-Theilen, nemlich, wenn ich 1.2.3.4. zehle. 
+mals über die dritte Zahl schreitet; und wenn auch eine
+Zeit von vier Theilen darzu genommen wird, so kommen
+doch nur drey Pas simples heraus, die drey Pas simples
+nun machen mir zusammen ein Pas compose; dahero
+der Tripel, welcher so viel heist, als wenn ich 1.2.3. zehle,
+dem Tantzen weit natürlicher ist, als die Zeit von vier
+Theilen, nemlich, wenn ich 1.2.3.4. zehle.
 
-NB.3. Ein Pas simple heist bey der Composition ein 
-schritt auff einmal mit dem Fusse gemacht. Ein Pas 
-compose aber heist, wenn zwey oder drey unterschiedene 
-simple Schritte zusammen gesetzet werden; diese Pas 
-nun sind mit den Syllben, und nach Proportion mit den 
+NB.3. Ein Pas simple heist bey der Composition ein
+schritt auff einmal mit dem Fusse gemacht. Ein Pas
+compose aber heist, wenn zwey oder drey unterschiedene
+simple Schritte zusammen gesetzet werden; diese Pas
+nun sind mit den Syllben, und nach Proportion mit den
 Worten zu vergleichen.
 
-{10} NB.4. Ob man num wol in der Men 1.2.3.4. pfleget 
-zu zehlen, so geschiehet solches, das ordinaire Pas in der 
+{10} NB.4. Ob man num wol in der Men 1.2.3.4. pfleget
+zu zehlen, so geschiehet solches, das ordinaire Pas in der
 Memuet[[Опечатка, должно быть Menuet]] desto eher zu begreiffen, eigendlich solte oder könte man auch nur 1.2.3 zehlen.
 
 NB.5. Vor allen Dingen ist in der Men. zu observi[-]
 ren, daß die meisten Menueten aus zwo Clausuln beste[-]
-nen, nemlich aus der ersten und andern Clausul. Und 
+nen, nemlich aus der ersten und andern Clausul. Und
 wird so wohl die erste als auch die andere ober letze Clau[-]
-sul zweymal von denen Musicanten gespielet; wiewol 
-es auch zuweilen Menueten giebet, da die andere oder 
-letze Clausul nur einmal, hingegen aber die erste Clausul 
+sul zweymal von denen Musicanten gespielet; wiewol
+es auch zuweilen Menueten giebet, da die andere oder
+letze Clausul nur einmal, hingegen aber die erste Clausul
 dreymal gespielet wird. Jede Clausul nun in der Me[-]
 nuet hat meistrentheils 8 Tacte, welche just vier Pas com[-]
-poset in der Menuet ausmachen: Wiewol auch Men. 
-giebet, da die ander oder letze Clausul aus 10/12/16 biß 
+poset in der Menuet ausmachen: Wiewol auch Men.
+giebet, da die ander oder letze Clausul aus 10/12/16 biß
 20 Tacten bestehet.
 
 NB.6. Wenn man nun in der Men. 1.2.3.4. zu zeh[-]
-len pfleget, so kommen gleich in der Music zween Tacte 
+len pfleget, so kommen gleich in der Music zween Tacte
 heraus. In Passepieden, in l’Anjoy kan man sich eben[-]
-falls dieses Vortheils bedienen, nemlich daß man 1.2.3.4. 
-zehle, ungeacht es doch ein ander Tact ist. Dieses habe 
-ich zum Voraus erinnern wollen, damit man sich desto 
-eher in die Cadence finden möge. Nun folgen die Texte 
+falls dieses Vortheils bedienen, nemlich daß man 1.2.3.4.
+zehle, ungeacht es doch ein ander Tact ist. Dieses habe
+ich zum Voraus erinnern wollen, damit man sich desto
+eher in die Cadence finden möge. Nun folgen die Texte
 auff die gebräuchlichsten Täntze, e.g.
 
 ### {11} II.
@@ -195,7 +195,7 @@ auff die gebräuchlichsten Täntze, e.g.
 
 ### Menuet.
 
-Was die Melodie diese Men. anlanget, ist solche 
+Was die Melodie diese Men. anlanget, ist solche
 sehr bekant.
 
 > Erste Clausul.
@@ -204,7 +204,7 @@ sehr bekant.
 >
 > Nur mit eckeln | Augen an | :|:
 
-Diese erste Clausul bestehet aus Tacten, welche 
+Diese erste Clausul bestehet aus Tacten, welche
 im Tantzen vier Pas austragen.
 
 > Ander oder letzte Clausul
@@ -214,9 +214,9 @@ im Tantzen vier Pas austragen.
 > Ihren Zucker, | ihren Zucker | finden kan|
 
 Diese letze Clausul bestehet aus zehen Tacten, wel[-]
-che im Tantzen fünff Pas machen, und wird solche letze 
+che im Tantzen fünff Pas machen, und wird solche letze
 Clausul nur einmal gespielet, wie oben gedacht; hin[-]
-gegen wird die erste Clausul dreymal gespielet. 
+gegen wird die erste Clausul dreymal gespielet.
 
 > 2.
 >
@@ -283,7 +283,7 @@ gegen wird die erste Clausul dreymal gespielet.
 >
 > Ich halte still, 4. Pas.
 
-{13} Diese erste Clausul hat wiederum in der Music 8. 
+{13} Diese erste Clausul hat wiederum in der Music 8.
 Tacte, welche vier Pas in der Cadance im Tantzen aus[-]
 machen.
 
@@ -303,17 +303,17 @@ machen.
 
 >> Summa 10. Pas.
 
-Diese letzte Clausul hat nach der Music 20. Tacte, 
+Diese letzte Clausul hat nach der Music 20. Tacte,
 nach der Cadence im Tantzen aber 10. Pas.
 
 > II.
 
 ### Passepied insgemein die alte genannt.
 
-NB. Gleichwie ich oben gesagt, daß eine Menuet aus 
+NB. Gleichwie ich oben gesagt, daß eine Menuet aus
 zwo Clausuln bestehe: so bestehet hingegen die alte Passe[-]
-pied aus vier Clausuln, und iede Clausul wird zweymal 
-gespielet, und ist eben die Cadance wie in der Men. ob es 
+pied aus vier Clausuln, und iede Clausul wird zweymal
+gespielet, und ist eben die Cadance wie in der Men. ob es
 gleich anderer Tact ist, in acht zu nehmen, nur daß es et[-]
 was hurtiger oder flüchtiger gehet, und thut man bes[-]
 ser, man zehlet hier nur 1. 2. 3.
@@ -338,9 +338,9 @@ ser, man zehlet hier nur 1. 2. 3.
 >
 > Ich | liebe nur | eine, die | liebet mich | auch.[[Besitze 3. zu Aufang der dritten Claus.]]
 
-Auff solche Weise kan die Cadance der übrigen zwo 
-Clausuln dieser alten Passepied nach denen ersten zwo 
-Clausuln gar leichte auch abgetheilet werden. 
+Auff solche Weise kan die Cadance der übrigen zwo
+Clausuln dieser alten Passepied nach denen ersten zwo
+Clausuln gar leichte auch abgetheilet werden.
 
 > 3. Clausul.
 >
@@ -364,16 +364,16 @@ Clausuln gar leichte auch abgetheilet werden.
 
 ### Menuet d’Anjou.
 
-NB. Diese pfleget in der Music zweyerley Tact zu 
-haben, als nemlich 3 Vierthel- und 6 Vierthel- Tact; 
-{15} wird sie nach 3 Vierthel- Tact gespiclet,[[опечатка, нужно gespielet]] so bestehet die 
-erste Clausul aus zwölff Tacten, welche im Tantzen sechs 
-Pas ausmachen. Wenn es aber nach 6 Vierthel- Tact 
-gespiclet wird, trägtes im Tantzen auch sechs Pas aus. 
-Die andere oder letzte Clausul bestehet aus 20. Tacten, 
-nach 3 Vierthel gerechnet, welche im Tantzen zehen Pas 
+NB. Diese pfleget in der Music zweyerley Tact zu
+haben, als nemlich 3 Vierthel- und 6 Vierthel- Tact;
+{15} wird sie nach 3 Vierthel- Tact gespiclet,[[опечатка, нужно gespielet]] so bestehet die
+erste Clausul aus zwölff Tacten, welche im Tantzen sechs
+Pas ausmachen. Wenn es aber nach 6 Vierthel- Tact
+gespiclet wird, trägtes im Tantzen auch sechs Pas aus.
+Die andere oder letzte Clausul bestehet aus 20. Tacten,
+nach 3 Vierthel gerechnet, welche im Tantzen zehen Pas
 ausmachen; wird es aber nach 6 Vierthel- Tact gespie[-]
-let, so kommen zehen Tacte heraus, welche auch 10. Pas 
+let, so kommen zehen Tacte heraus, welche auch 10. Pas
 im Tantzen ausmachen.
 
 ### Text auff die Men. d’Anjou.
@@ -461,9 +461,9 @@ im Tantzen ausmachen.
 ### L’Aimable Vainquer.
 
 N.B. Dieser Tantz ist nach der Music auch 3 Viertel-
-Tact, wie eine Menuet, nur daß er sehr langsam geht, 
-gleich einer Sarabande, und zehlet man in den Pas 1.2.3. 
-obgleich unterschiedene Pas darinnen vorkommen. Die 
+Tact, wie eine Menuet, nur daß er sehr langsam geht,
+gleich einer Sarabande, und zehlet man in den Pas 1.2.3.
+obgleich unterschiedene Pas darinnen vorkommen. Die
 Cadance ist wegen des langsamen Tacts sehr leichte.
 
 > BE | zuckerter | Mund, du hast | mich ver | letzt,
@@ -862,15 +862,15 @@ Cadance ist wegen des langsamen Tacts sehr leichte.
 
 ### Le Contre Temps.
 
-NB. Dieser Tantz und die Princesse de Savoy haben 
-einerley Tact, nemlich geraden Tact; doch kan man 
+NB. Dieser Tantz und die Princesse de Savoy haben
+einerley Tact, nemlich geraden Tact; doch kan man
 ebenfalls die Zahl 1.2.3. nach der Cadance heraus brin[-]
 gen, gleich wie in der Aimable Vainquer. nur daß es ge[-]
 schwinder gehet.
 
 > 1.
 >
-> NIm hin, mein | schönstes Kind, | ein Hertze, | das dich 
+> NIm hin, mein | schönstes Kind, | ein Hertze, | das dich
 treu | lich liebt, |
 >
 > {25} Nim hin die | treue Brust, | die sich dir | eigen schenckt:
@@ -1049,7 +1049,7 @@ chert seyn,
 >
 > Ein ieder den|cke, was er will, |
 >
-> Hab’ ich nur  ei|nen freyen Sinn, |
+> Hab’ ich nur ei|nen freyen Sinn, |
 >
 > Und liebe fromm | und still. |
 >
@@ -1113,18 +1113,18 @@ chert seyn,
 
 Was ist Tantzen?
 
-Wahres Tantzen ist eine Kunst oder Wissenschafft, 
-welche den Leib und die Glieder des Menschen 
-geschickt und agil machet, damit man nicht nur 
-wohl tantzen, sondern auch wohl-anständig sitzen, stehen, 
+Wahres Tantzen ist eine Kunst oder Wissenschafft,
+welche den Leib und die Glieder des Menschen
+geschickt und agil machet, damit man nicht nur
+wohl tantzen, sondern auch wohl-anständig sitzen, stehen,
 gehen und Reverences bey allerhand and Fällen machen kan.
 
 2.
 
 Wie wird das Tantzen eingetheilet?
 
-In zwey Theile: als (1) in die Sitten-Lehre und 
-Geschicklichkeit Leibes, (2) in die Darstellung derer 
+In zwey Theile: als (1) in die Sitten-Lehre und
+Geschicklichkeit Leibes, (2) in die Darstellung derer
 Geberden und Handlungen.
 
 3.
@@ -1132,18 +1132,18 @@ Geberden und Handlungen.
 Wie vielerley ist sonsten das Tantzen?
 
 So vielerley Völcker es in der Welt giebet, so vie[-]
-lerley Arten giebt es auch im Tantzen, denn iede Nation 
+lerley Arten giebt es auch im Tantzen, denn iede Nation
 hat ihre besondere Art im Tantzen.
 
 4.
 Muß ich denn aller Nationen Tantzen verstehen?
 
-Nein: denn das kömmt sonderlich einem Maitre de 
-dance zu; gnug wenn man nur so viel tantzen kan, was 
+Nein: denn das kömmt sonderlich einem Maitre de
+dance zu; gnug wenn man nur so viel tantzen kan, was
 bey uns Teutschen üblig ist.
 
 5.
-Welche Arten sind denn bey uns Teutschen anitzo 
+Welche Arten sind denn bey uns Teutschen anitzo
 meistentheils gebräuchlich?
 
 Teutsch, Französich, Englisch.
@@ -1153,33 +1153,33 @@ Teutsch, Französich, Englisch.
 Ist denn auch eine Ordnung im Tantzen zu observiren?
 
 Gleichwie in allen Dingen viel an der Ordnung ge[-]
-legen ist, also will solche auch im Tantzen wohl in acht 
+legen ist, also will solche auch im Tantzen wohl in acht
 genommen werden, und zwar insgemein von der gan[-]
 tzen Tantz-Compagnie, damit ein ieder zum Tantzen ge[-]
 langen kan; insonderheit aber will die Ordnung von de[-]
-nen Personen, welche mit einander tantzen, auch wohl in 
-acht genommen werden, damit der Tantz nicht nur à 
-tempo & ad nutum nach der Music, sondern auch die 
+nen Personen, welche mit einander tantzen, auch wohl in
+acht genommen werden, damit der Tantz nicht nur à
+tempo & ad nutum nach der Music, sondern auch die
 Schritte und Figuren recht symetrice verrichtet werden.
 
 7.
 
-Was ist denn bey einer Hochzeit, Assemblée oder 
+Was ist denn bey einer Hochzeit, Assemblée oder
 Ball im Tantzen zu observiren?
 
-Man muß warten, bitz die Ordnung an mich kommt, 
-da man denn entweder von einer Dame zum Tantzen 
-auffgezoden wird, oder man fordert selbsten die Dame 
+Man muß warten, bitz die Ordnung an mich kommt,
+da man denn entweder von einer Dame zum Tantzen
+auffgezoden wird, oder man fordert selbsten die Dame
 zum Tantzen auff.
 
 8.
 
 Wann eine Dame mich auffziehet, was ist zu thun?
 
-Dieses geschiehet gemeiniglich von der Dame mit 
-einem höflichen Reverence: Da mache ich alsbalden 
+Dieses geschiehet gemeiniglich von der Dame mit
+einem höflichen Reverence: Da mache ich alsbalden
 mein Gegen-Reverence, und stelle mich auff den Tantz-
-Platz neben der Damen ihrer lincken Seite, und zwar 
+Platz neben der Damen ihrer lincken Seite, und zwar
 also, daß ich allezeit die Spectatores im Gesicht habe.
 
 9.
@@ -1187,51 +1187,51 @@ also, daß ich allezeit die Spectatores im Gesicht habe.
 Was ist zu observiren, wenn eine Dame auff[-]
 ziehen soll?
 
-{32} Ich mache mein gebührend Reverence, und nehme 
-sie bey der lincken Hand, und führe sie auff den Platz, und 
+{32} Ich mache mein gebührend Reverence, und nehme
+sie bey der lincken Hand, und führe sie auff den Platz, und
 halte den Hut in der lincken Hand.
 
 10.
 
-Was ist ferner zu beobachten, wenn ich eine Men. 
+Was ist ferner zu beobachten, wenn ich eine Men.
 tantzen will?
 
-Es ist oben schon gesagt worden, daß eine Menuet 
-aus zwo Clausuln bestehe, und iede Clausul allemal 
+Es ist oben schon gesagt worden, daß eine Menuet
+aus zwo Clausuln bestehe, und iede Clausul allemal
 zweymal gespielet werde: Dannenhero warte ich so lan[-]
-ge mit dem Reverence, biß die erste Clausul einmal ist 
+ge mit dem Reverence, biß die erste Clausul einmal ist
 gespielet worden. Denn bißweilen eine undekante Me[-]
 nuet gespielet wird, die ich mein Tage nicht gehöret.
 
 11.
 
-Was ist zu observiren, wann ich eine Passepied 
+Was ist zu observiren, wann ich eine Passepied
 tantzen will?
 
-Da fängt man gleich mit der ersten Clausul an, das 
-Reverence zu machen, und halte mich so lange mit dem 
-Reverence auff, biß die erste Clausul ausgespielet ist; 
+Da fängt man gleich mit der ersten Clausul an, das
+Reverence zu machen, und halte mich so lange mit dem
+Reverence auff, biß die erste Clausul ausgespielet ist;
 denn die erste Clausul zu Anfang dreymal gespielet wird.
 
 12.
 
 Was ist bey der Courante zu observiren?
 
-Eine Courante bestehet ebenfalls aus zwo Clausuln, 
-wie eine Menuet, und wird iede Clausul auch zweymal 
+Eine Courante bestehet ebenfalls aus zwo Clausuln,
+wie eine Menuet, und wird iede Clausul auch zweymal
 gespielet. Ehe ich nun anfange das Reverence zu ma[-]
-machen, so lasse ich entweder die erste Clausul halb oder 
-gar wegspielen; nur ist wohl zu observiren, daß ich just 
-mit einem frischen Tacte anfange. In der Courante will 
-die Cadence manchen sehr schwer fallen, und muß man 
+machen, so lasse ich entweder die erste Clausul halb oder
+gar wegspielen; nur ist wohl zu observiren, daß ich just
+mit einem frischen Tacte anfange. In der Courante will
+die Cadence manchen sehr schwer fallen, und muß man
 sein Gehör sehr wohl brauchen.
 
 {33} 13.
 
-Was ist bey der L’Anjou zu beobachten? 
+Was ist bey der L’Anjou zu beobachten?
 
-Dieser bestehet gleichfalls aus zwo Clausuln; ehe 
-ich nun anfange das Reverence zu machen, warte ich so 
+Dieser bestehet gleichfalls aus zwo Clausuln; ehe
+ich nun anfange das Reverence zu machen, warte ich so
 lange als zwey Pas ausmachen, oder aber 4. Tacte lang.
 
 14.
@@ -1239,18 +1239,18 @@ lange als zwey Pas ausmachen, oder aber 4. Tacte lang.
 Was ist bey der Aimable Vainquer zu ob[-]
 serviren?
 
-Ich lasse die erste Clausul halb weg spielen, ehe ich 
-anfange das Reverence zu machen, das Reverence wird 
+Ich lasse die erste Clausul halb weg spielen, ehe ich
+anfange das Reverence zu machen, das Reverence wird
 gantz langsam gemacht.
 
 15.
 
-Was ist bey der Princess oder la Contre temps 
+Was ist bey der Princess oder la Contre temps
 zu beobachten?
 
 In diesen beyden Täntzen fange ich gleich an das Re[-]
-verence zu machen, und halte mich so lange damit auff, 
-das just die erste Clausul mit dem Reverence alle wird. 
+verence zu machen, und halte mich so lange damit auff,
+das just die erste Clausul mit dem Reverence alle wird.
 Wie den andern Täntzen mit dem Reverence zu ver[-]
 fahren, wirst du aus der Ubung lernen.
 
@@ -1258,10 +1258,10 @@ fahren, wirst du aus der Ubung lernen.
 
 Was ist bey dem Solo-tantzen su beobachten?
 
-Da stelle ich mich ebenfalls auff den Tantz-Platz, daß 
-ich die Spectatores [Zuschauer] im Gesichte habe, und 
+Da stelle ich mich ebenfalls auff den Tantz-Platz, daß
+ich die Spectatores [Zuschauer] im Gesichte habe, und
 lasse die erste Clausul erstlich einmal durchspielen, als[-]
-denn fange ich an zu tantzen, und zwar ohne Reverence, 
+denn fange ich an zu tantzen, und zwar ohne Reverence,
 wenn es aber aus ist, alsdenn kan ich ein Reverence ma[-]
 chen; doch ist es mir anfangs auch nicht gewehret.
 
@@ -1274,7 +1274,7 @@ mal in der Men.
 tantzen[[возможно Vorbey-tantzen пишется слитно, без дефиса]] muß ich der Dame nicht näher als eines Schrit[-]
 tes weit mich nahen, und wenn ich sie bey der Hand an[-]
 fasse, soll es nicht lange, noch mit der gantzen Hand, son[-]
-dern bey dem äussersten der Finger geschehen; auch soll 
+dern bey dem äussersten der Finger geschehen; auch soll
 man beyderseits Handschuh anhaben.
 
 18.
@@ -1282,25 +1282,25 @@ man beyderseits Handschuh anhaben.
 Was ist noch ferner im Tantzen zu observiren?
 
 Man soll aus Höflichkeit das Gesicht der Dame zu[-]
-wenden; man soll nicht lachen, nicht sauer sehen, noch 
+wenden; man soll nicht lachen, nicht sauer sehen, noch
 reden, sondern fein modest sich erweisen.
 
 19.
 
 Wie lange muß man denn eine Menuet Tantzen?
 
-Das stehet wol in der Tantzenden ihrer Libertét, doch 
+Das stehet wol in der Tantzenden ihrer Libertét, doch
 lässt es nicht fein, wenn man es gar zu lange machen wol[-]
 te, zumal wenn eine starcke Compagnie ist, welche dar[-]
 über würde verdrüßlich werden.
 
 20.
 
-Ruß ich oder die Dame in der Men. erst die 
+Ruß ich oder die Dame in der Men. erst die
 Hand reichen?
 
-Sonderlich kommt es dem Mons. zu, doch ists der 
-Dame auch nicht gewehret, zumal wenn sie nicht zum 
+Sonderlich kommt es dem Mons. zu, doch ists der
+Dame auch nicht gewehret, zumal wenn sie nicht zum
 Tantzen disponiret ist.
 
 21.
@@ -1309,7 +1309,7 @@ Muß man bey dem Handreichen den Hut
 abnehmen?
 
 Es gilt gleich, man mag solchen abnehmen
-nicht: In Franckreich nehmen sie den Hut nur bey 
+nicht: In Franckreich nehmen sie den Hut nur bey
 fang und beym Ende des Tantzens ab, nemlich all
 bey dem Reverence.
 
@@ -1318,8 +1318,8 @@ bey dem Reverence.
 Wenn die Menuet oder ein anderer Tantz aus
 ist, was ist zu thun?
 
-Ich mache main Reverence gegen die Dame; ist 
-die Ordnung des Auffforderns an mir, so führe ich sie zu 
+Ich mache main Reverence gegen die Dame; ist
+die Ordnung des Auffforderns an mir, so führe ich sie zu
 den andern Damen, und præsentire ihr einen Sitz. Ist
 die Ordnung des Auffforderns an ihr, so gehe ich nach
 gemachtem Reverence vom Platzweg.
@@ -1328,7 +1328,7 @@ gemachtem Reverence vom Platzweg.
 
 Was ist denn bey andern Täntzen zu obseviren?
 
-Ich muß die Figuren und Wendungen wohl in 
+Ich muß die Figuren und Wendungen wohl in
 acht nehmen, daß keine Figur zu groß noch zu klein ge[-]
 macht wird. Habe ich viel Pas, so kan ich auch eine gros[-]
 se Figur machen; habe ich wenig Pas, so mache ich auch
@@ -1337,11 +1337,11 @@ eine kleine Figur.
 In summa, bey allen Täntzen muß man haupt[-]
 sächlich sünfferley observiren: (1.) Metrum, ob es Sara[-]
 bande, Bourrêe &c. ist, wornach ich tantzen soll; (2) den
-Ton, ob er hart oder weich ist. (3) Movement, ob es 
+Ton, ob er hart oder weich ist. (3) Movement, ob es
 ordinair Tact oder Tripel ist. (4) Cadence, welche das
 vornehmste Stück vom Tantzen ist. (5.) Melodie selb[-]
 sten, ob sie frisch, gelinde, heroisch oder sanffte gehet, und
-muß allhier die musicanlische Cadence quoad Tempus 
+muß allhier die musicanlische Cadence quoad Tempus
 [der Zeit nach] von den Tantzenden wohl unterschieden
 werden.
 
@@ -1359,7 +1359,7 @@ gebräuchlich, alsdenn führe sie einem andern zu.
 
 Mann hätte noch mehr als tausend nützliche Fra[-]
 gen von dem Tantzen hier mit anhängen können, wenn
-es die Noth erfoderte; allein weiln es nur ein  klein
+es die Noth erfoderte; allein weiln es nur ein klein
 Werckgen vor die Jugend heissen soll, also mögen diese
 wenige Fragen genug seyn. Wer ein mehrers von Tan[-]
 tzen zu lesen verlanget, der lese Hn. Paschens sel. Beschrei[-]

@@ -71,7 +71,7 @@ Francis Lavs & decvs.
 > Tu nouus ipse pugil, læta nam fronte palestram
 >
 > Primus compositis motibus ire doces.
-> 
+>
 > Ignotos reseras aditus gressúque recuruo,
 >
 > Mille & Mille doces primus inire vias.

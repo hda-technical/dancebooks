@@ -539,9 +539,9 @@ et contratempo con una
 Tonda Capriola.
 Bat.^e^ 24. T .4.
 
-### La  Sforzata
+### La Sforzata
 
-Bot.^e^  2.  Di  Gambada
+Bot.^e^ 2. Di Gambada
 & Crocciata in uolta
 relleuata doppia in
 aria, con un contratempo

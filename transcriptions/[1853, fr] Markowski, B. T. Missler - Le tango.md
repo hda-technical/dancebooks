@@ -6,7 +6,7 @@ Le cavalier et la dame restent d'abord vis à vis sans se prender la taille ni l
 
 ### Premier pas
 
-_Echappé_ du pied droite et _levé_ du pied gauche à la seconde de coté, pointe basse; _soubresaut_, pied droit lent, et trois de suite plus vite. La dame fait de même que le cavalier. Les deux danseurs se donnent la main gauche et placent leur main droite sur la hanche. Pendant ce pas, ils se regardent au dessous de leurs bras arrondis en cercle gracieux. Ce pas se répète quatre fois en changeant  de main et de jambe, on finit par un _échappé-levé_ en ramenant son pied à la troisième position après trois _jetés_ peu marqué de manière a se replacer de face. Les quatre mesures qui suivent ne diffèrent des premières que parceque les danseurs tournent tantôt à gauche tantôt à droite le cavalier tenant sa dame comme danse la tarentelle.
+_Echappé_ du pied droite et _levé_ du pied gauche à la seconde de coté, pointe basse; _soubresaut_, pied droit lent, et trois de suite plus vite. La dame fait de même que le cavalier. Les deux danseurs se donnent la main gauche et placent leur main droite sur la hanche. Pendant ce pas, ils se regardent au dessous de leurs bras arrondis en cercle gracieux. Ce pas se répète quatre fois en changeant de main et de jambe, on finit par un _échappé-levé_ en ramenant son pied à la troisième position après trois _jetés_ peu marqué de manière a se replacer de face. Les quatre mesures qui suivent ne diffèrent des premières que parceque les danseurs tournent tantôt à gauche tantôt à droite le cavalier tenant sa dame comme danse la tarentelle.
 
 ### Deuxième pas
 

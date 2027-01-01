@@ -73,7 +73,7 @@ and change places with a double and slide four french slides to the mans right h
 againe w^th^ a Double, and slide four french slides to the right hand againe, Then part hands and g[o?]
 back a Double one from another and meet a Double againe, Then all this measure once over
 and so end. The second all the men stand still and the women begin set and turne
-and then men last. Then after all the measures be done hold hands and dance Snike a pace[[i.e. Sink a  pace, an English term for the Galliard]]
+and then men last. Then after all the measures be done hold hands and dance Snike a pace[[i.e. Sink a pace, an English term for the Galliard]]
 once round about the hearth till you com to your own place againe and so end.
 
 {2r} Low bow to þ^e^ 1^st^ Bencher[[The text here is written with black ink.]]

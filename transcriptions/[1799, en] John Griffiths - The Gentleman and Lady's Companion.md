@@ -6,7 +6,7 @@
 
 Balance all eight, then half round, the same back again, 1st & 2d couple (opposite) take your partner with both hands, chasse with her to your side with five steps, back again to your places, balance with the opposite couple, then cross hands half round, back again with four hands round, a gentleman with the lady opposite balance in the middle, and set, the other gentleman with the opposite lady do the same, right & left quite round until to your places. The 3d & 4th couple do the same figures.
 
-### No. II. —  The Coquet.
+### No. II. — The Coquet.
 
 All round, first couple let to the left couple, then the other couples chasse all 4, back again, face to the last couple, and right and left quite round, face to your partner, chasse only five steps, back again, turn your partner to her former place: The second couple to the left perform the same figure, and so the third & fourth couples.
 
@@ -374,7 +374,7 @@ Swinging the arms, and all other aukward gestures, especially in the street, and
 
 All actions that have the most remote tendency to indelicacy.
 
-Leaning on the shoulder, or char of another person, and overlooking persons who  are writing or reading.
+Leaning on the shoulder, or char of another person, and overlooking persons who are writing or reading.
 
 Throwing things instead of handing them, and crowding others in a passage, or running against their elbows.
 
