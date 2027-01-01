@@ -95,19 +95,24 @@ def column_boxes(image, rows=None):
 	w, h = image.size
 	dark = binarize(without_shadows(image))
 	lo, hi = int(w * 0.35), int(w * 0.65)
-	runs = upright_runs(dark)
+	# the rules of another section of the page must not be taken for those of the given rows
+	runs = upright_runs(dark.crop((0, rows[0], w, rows[1])) if rows else dark)
 	# no letter is that tall, so these are rules: the one between the columns and the frame
-	rules = [x for x in range(w) if runs[x][1] - runs[x][0] >= 0.15 * h]
+	tall = 0.6 * (rows[1] - rows[0]) if rows else 0.15 * h
+	rules = [x for x in range(w) if runs[x][1] - runs[x][0] >= tall]
 	inner = [x for x in rules if lo <= x < hi]
 	if inner:
 		rule = max(inner, key=lambda x: runs[x][1] - runs[x][0])
+		# the gutter may carry a double rule
+		gutter = [x for x in inner if abs(x - rule) <= 0.02 * w]
+		first, last = min(gutter), max(gutter)
 		# the rule may be broken by wear, but its pieces are longer than anything else in the gutter
-		strip = profile(dark.crop((rule - 4, 0, rule + 5, h)), 1)
+		strip = profile(dark.crop((first - 4, 0, last + 5, h)), 1)
 		pieces = [run for run in runs_of([v > 0 for v in strip], gap=3) if run[1] - run[0] >= 0.03 * h]
 		top, bottom = rows or (pieces[0][0], pieces[-1][1])
-		left = max((x for x in rules if x < rule - 20), default=-6)
-		right = min((x for x in rules if x > rule + 20), default=w + 5)
-		boxes = [(left + 3, top + 4, rule - 5, bottom - 3), (rule + 6, top + 4, right - 2, bottom - 3)]
+		left = max((x for x in rules if x < first - 20), default=-6)
+		right = min((x for x in rules if x > last + 20), default=w + 5)
+		boxes = [(left + 3, top + 4, first - 5, bottom - 3), (last + 6, top + 4, right - 2, bottom - 3)]
 		return [whole_lines(dark, box) for box in boxes], "rule"
 	columns = profile(dark, 0)
 	start, end = longest_run([columns[x] <= 0.005 * h for x in range(lo, hi)], gap=0)

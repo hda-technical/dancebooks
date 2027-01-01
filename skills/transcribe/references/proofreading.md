@@ -74,6 +74,8 @@ Known false alarms of the comparison:
 - An italic word divided between two lines comes back from a reader as two spans
   (`_фан-_` / `_данго_`): the place is listed, and its line break is missing in `wrapped.md`,
   although nothing differs.
+- A word printed twice across a line break and typed once in the transcription
+  is listed as an insertion, and the line break next to it is missing in `wrapped.md`.
 
 The comparison looks at letters and punctuation only, not at the emphasis.
 When the transcription marks italic, have the readers mark all of it

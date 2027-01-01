@@ -109,6 +109,8 @@ Look at the top and the bottom of every column image before giving it to a reade
 The script finds the columns by the rule between them,
 and a worn rule or a headline across the columns makes it cut them short or too tall.
 Pass `--rows NNN:TOP-BOTTOM` for such a page.
+Pass it as well for a page with several two-column sections, each with a rule of its own,
+giving the rows of the section to be read.
 
 ### 4. Get independent readings
 

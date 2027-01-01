@@ -12,6 +12,9 @@ the unit is the column `p-NNN-K`, the whole page lies in `full/p-NNN.jpg`
 and serves for the layout and the page number only,
 and the `#N` line goes into the file of the left column.
 A page number standing above the columns is not on the column images.
+Neither is a heading set across the columns:
+cut it out of the whole page into an image of its own and name it in the brief,
+with its `#H` lines going first into the file of the left column.
 
 ---
 
