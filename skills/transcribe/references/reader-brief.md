@@ -58,6 +58,7 @@ Line prefixes (exactly one of them when applicable, otherwise no prefix):
   (for a footnote use `#F#P `).
 - `#X ` anything else that is not text of the source (ornaments, rules, stamps, later handwriting):
   describe it in a few English words.
+  A running headline gets `#X ` as well, followed by its text: the scripts leave `#X` lines out.
 
 ## How to type the text
 
@@ -77,11 +78,10 @@ Everything else is typed EXACTLY as it stands, even when it looks wrong:
   Read letter by letter, do not guess a word from its outline, and never "repair" it.
   A real misprint (missing / swapped / wrong letter) is exactly what we are looking for.
 - Keep capitalization, word division and abbreviations exactly as they stand.
-- Punctuation exactly as it stands.
-  If the printer puts a space before `,` `;` `:`, do not type that space;
-  type one space after a punctuation mark.
-  If a punctuation mark is clearly followed by no space at all, or is clearly missing
-  where expected, still type what stands there and mention it in your report.
+- Punctuation marks exactly as they stand.
+  If a mark is clearly missing where expected, do not add it, and mention it in your report.
+- The spaces around the punctuation marks do not follow the print:
+  <the rule of the `#spaces` section of docs/bib/transcriptions.md, with an example from this source>
 - Word division at the end of a line: if the line ends with a hyphen
   (it may look like a short thick dash or `=`), end your line with `-`.
   If a word is evidently divided between two lines but no hyphen is there, end the line with `¬`.

@@ -133,7 +133,13 @@ whether it is typed as it looks or as it was meant is for the user to decide.
 ## 5. Report
 
 Do not change the transcription unless the user asked for corrections.
-Write the report to the file the user named (ask when none was named).
+Write the report to `work/report.md` under the repo root, unless the user named another file.
+The scratch `<workdir>` does not outlive the session, and the user works through the report after it.
+When a report is already there, take another name (`work/report-2.md`):
+it may carry the decisions of the user.
+The findings go into the file only.
+The final message gives the path of the report and the statistics:
+the readers, the number of lines checked and the number of findings of every kind.
 
 The report is read and worked through by a person, line by line, with the file open next to it.
 So it is a single table sorted by line number, whatever the kind of the finding:
