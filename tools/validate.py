@@ -15,6 +15,7 @@ from dancebooks.config import config
 from dancebooks import const
 from dancebooks import bib_parser
 from dancebooks import markdown
+from dancebooks import text
 from dancebooks import utils
 
 #filename for storing previous validation state
@@ -658,6 +659,8 @@ def validate_transcription(item, errors):
 		item,
 		errors
 	)
+	if os.path.isfile(abspath):
+		errors.update(f"Transcription {error}" for error in text.find_typing_errors(abspath))
 
 
 def validate_location(item, errors):

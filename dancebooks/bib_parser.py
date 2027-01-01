@@ -5,6 +5,7 @@ import enum
 import logging
 import multiprocessing
 import os.path
+import pathlib
 import stat
 
 from dancebooks.config import config
@@ -322,13 +323,13 @@ class BibParser:
 
 	def _parse_file(self, path):
 		"""
-		Parses file at given path, handling utf-8-bom correctly.
+		Parses file at given path.
 		@returns list of parsed BibItem
 		"""
 		if not os.path.isfile(path):
 			raise Exception("Path to file expected")
 
-		data = utils.read_utf8_file(path)
+		data = pathlib.Path(path).read_text()
 		try:
 			source_file = os.path.basename(path)
 			items = self._parse_string(data)

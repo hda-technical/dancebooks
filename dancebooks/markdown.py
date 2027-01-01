@@ -1,4 +1,5 @@
 import os.path
+import pathlib
 import re
 import threading
 import xml.etree.ElementTree as xml
@@ -118,7 +119,7 @@ class MarkdownCache:
 		Helper function for performing compilation
 		of a markdown file to HTML
 		"""
-		raw_data = utils.read_utf8_file(abspath)
+		raw_data = pathlib.Path(abspath).read_text()
 		return self.render_from_str(raw_data)
 
 

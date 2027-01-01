@@ -70,10 +70,10 @@ hard-codes real entry ids (`zarman_1905_russlav`, `wilson_1824`, ...).
 Renaming/removing entries can break tests.
 Add the old id to `id_redirections` when renaming.
 
-**Validation (`tools/validate.py`)** is the main correctness gate for data edits:
-field rules, ISBN/ISSN, URL domain rules,
+**Validation (`tools/validate.py`)** is the main correctness gate for data edits.
+Among other things it checks field rules, ISBN/ISSN, URL domain rules,
 filename conventions against the e-library on disk (`config.www.elibrary_dir`),
-`added_on` vs. git history.
+`added_on` vs. git history, typing errors in the referenced transcriptions.
 It persists known ids and known-erroneous ids
 in untracked `tools/validate.json` on the local machine.
 It refuses to update it when ids disappear without a redirection or new errors appear.
@@ -177,3 +177,6 @@ then touch the uwsgi reload file and ping `/ping`.
 - Keep code comments and docstrings short: one line stating the point,
   without restating what the code does or explaining obvious consequences.
 - Agent instructions live in `AGENTS.md`, not `CLAUDE.md`.
+- Do not duplicate the logic of the code in prose (this file, docs, skills).
+  Say what a tool is for and keep the list of what it does open (`among other things`):
+  the code is the source of truth, and a closed list goes stale with the next check added.

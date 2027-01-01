@@ -1,4 +1,3 @@
-import codecs
 import concurrent.futures
 import copy
 import cProfile
@@ -492,16 +491,6 @@ def parse_year(year):
 	circa = match.group("circa") is not None
 
 	return (year_from, year_to, circa)
-
-
-def read_utf8_file(path):
-	with open(path, "rb") as input_file:
-		data = input_file.read()
-		#trimming utf-8 byte order mark
-		if data.startswith(codecs.BOM_UTF8):
-			return data[len(codecs.BOM_UTF8):].decode()
-		else:
-			return data.decode()
 
 
 def first(iterable):
