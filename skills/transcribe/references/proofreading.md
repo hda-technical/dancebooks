@@ -67,6 +67,10 @@ Known false alarms of the comparison:
   splits the word from the comma, so the place is listed although nothing differs.
 - Headings and text left out by the rules (contents, captions of plates) show up as missing.
 - Footnotes are compared separately, see the `footnotes` key of `review.json`.
+  The script only collects them: join their lines and compare them
+  with the author's `[[...]]` notes of the transcription yourself.
+- Text outside the page flow (an engraved leaf, a bookplate) is in no reading.
+  Read it yourself before opening that part of the transcription.
 
 ## 4. Settle every place by the print
 
@@ -87,6 +91,15 @@ How much weight the counts deserve:
   All the readers may have normalized the same odd spelling, so do not promise the user
   that the text is free of errors.
 
+The sheets show whole lines at a low zoom.
+A single letter still needs its own enlarged crop (step 5 of `SKILL.md`).
+The line numbers of `review.json` count every line of the reading file,
+so on a page with `#X` or heading lines they may run ahead of the lines of `seg.json`.
+
+Read the final reports of the readers as well, not only the table of disagreements.
+An oddity that a reader describes but types normalized (a "tail" under a letter,
+a bar on the wrong side) is a finding too, and it is in no `review.json`.
+
 Drop the places where the print agrees with the transcription (the reader was wrong).
 What is left is one of these:
 
@@ -102,6 +115,12 @@ A spelling the author or the printer uses all the time (`итти`, `лопос�
 is the usage of the source and gets no note.
 Only a form that stands nearly alone against many regular ones is a misprint
 (`минуете` once against `менует` fifty times).
+
+A letter that differs from the expected one only by the side its bar stands on
+may be a sort set upside down (`т` and `ш` in the Russian civil type, `n` and `u`, `p` and `d`).
+Compare it with a certain instance of the letter it resembles
+(a turned `т` has no tail of `щ`), and report it as a turned letter:
+whether it is typed as it looks or as it was meant is for the user to decide.
 
 ## 5. Report
 
