@@ -102,11 +102,13 @@ For example, britishmuseum.org serves its largest version (`max`, 2500px) via th
 `tools/pdf.py` (click CLI: `assemble` scans into PDF, `optimize`, `optimize-suggest`).
 `optimize-suggest` skips names listed in `tools/exceptions.txt`.
 `tools/backup.py` (backup metadata in the DB).
-`tools/unwrap_transcription.py` rewrites a transcription in place,
-joining every paragraph into one line
-(to diff a transcription split into printed lines against its unwrapped version).
 `tools/lib.sh` is the legacy shell predecessor of `tools/downloader/`.
 Add new sources to the downloader instead.
+
+**Transcription skill (`skills/transcribe/`)** covers the work on files in `transcriptions/`:
+splitting a transcription into printed lines, proofreading it against the scans
+with several independent readers, and typing a new one.
+Read `skills/transcribe/SKILL.md` before starting any of these tasks.
 
 **Deployment:**
 uwsgi + nginx + systemd configs in `configs/`, installed by `make configs-install*` (root).
