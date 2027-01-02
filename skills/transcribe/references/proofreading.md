@@ -144,21 +144,40 @@ The final message gives the path of the report and the statistics:
 the readers, the number of lines checked and the number of findings of every kind.
 
 The report is read and worked through by a person, line by line, with the file open next to it.
-So it is a single table sorted by line number, whatever the kind of the finding:
+Its format is fixed.
+Write it exactly as below, adding, leaving out or reordering no part and no column:
 
 ```
-| Line | Page | Transcription | Print | Note |
-| ---- | ---- | ------------- | ----- | ---- |
-| 147 | 3 | правила **мужскаго** поклона | правила **мускаго** поклона | Misprint of the source, corrected without a note. `мускаго` 2 times in the text, `мужскаго` 2 times |
-| 363 | 9 | снять и наде**ть** шляпу | снять и наде**шь** шляпу | |
-| 435 | 11 | таким образом**,** | таким образом | Doubtful: a speck below the line, one reader of three takes it for a comma |
-| 960 | 29 | **Во** время | **Во** время | Not an error. Two readers of three saw `Вс`: the `о` is damaged |
+# Findings of the <proofreading | wrapping> of [<entry id>]
+
+<Which readers were used and which services received the scans.>
+<How many lines were checked and how many findings there are.>
+
+| # | Line | Page | Transcription | Print | Note |
+| - | ---- | ---- | ------------- | ----- | ---- |
+| 1 | 147 | 3 | правила **мужскаго** поклона | правила **мускаго** поклона | Misprint of the source, corrected without a note. `мускаго` 2 times in the text, `мужскаго` 2 times |
+| 2 | 363 | 9 | снять и наде**ть** шляпу | снять и наде**шь** шляпу | |
+| 3 | 435 | 11 | таким образом**,** | таким образом | Doubtful: a speck below the line, one reader of three takes it for a comma |
+| 4 | 960 | 29 | **Во** время | **Во** время | Not an error. Two readers of three saw `Вс`: the `о` is damaged |
+
+## Not checked
+
+<Pages left out and unreadable places, or `Nothing was left out.`>
 ```
 
+The rules of the table:
+
+- All the findings go into this one table, one row per finding, whatever its kind.
+  The rows are sorted by `Line`.
+- `#` numbers the rows from 1, without gaps, in the order of the table.
+  The user names a finding by this number, and so do you in every message about the report.
+  A number is never given to another finding once the report is delivered:
+  a later edit of the report keeps the numbers, whatever happens to the lines.
 - `Line` is the line of the transcription file as it is now, `Page` the printed page number.
-- Quote enough words to find the place by eye, and mark the differing letters in bold.
-- `Note` stays empty for a plain case: the print is clear and all the readers agree on it.
-  Fill it, in one or two plain sentences, when the case is not trivial:
+- `Transcription` and `Print` quote enough words to find the place by eye,
+  with the differing letters in bold.
+- `Note` is empty for a plain case: the print is clear and all the readers agree on it.
+  It is filled, in one or two plain sentences, when the case is not trivial:
   - the readers disagree (say who read what and which of them the print supports);
   - the printed form is a misprint of the source, with the counts that show it;
   - the place is doubtful (start with `Doubtful:` and give both readings);
@@ -168,12 +187,8 @@ So it is a single table sorted by line number, whatever the kind of the finding:
 - A place that several readers reported goes into the table even when the print
   proved the transcription right, with `Not an error` in the note:
   the next proofreader will stumble there again, and the user should know it was looked at.
-  Leave out the places where a single reader was plainly wrong.
-- No reader jargon in the table: no `p-017`, no word indexes, no prefixes of the reading format.
-
-Above the table say in two or three sentences which readers were used,
-which services received the scans, how many lines were checked and how many findings there are.
-Below it list what was not checked (pages left out, unreadable places).
+  The places where a single reader was plainly wrong are left out.
+- The table has no reader jargon: no `p-017`, no word indexes, no prefixes of the reading format.
 
 Once delivered, the report is the user's working document.
 They annotate it with their decisions, so do not edit it again unless asked,

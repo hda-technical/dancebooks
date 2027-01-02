@@ -4,6 +4,7 @@ The transcription has to be split into lines as printed, with `[-]` at the divid
 The text itself must not change: not a letter, not a comma.
 That restriction is what makes the result checkable,
 since joining the lines again has to give the unwrapped original back, byte for byte.
+The one exception is a space missing where the print breaks the line (see step 3).
 
 Do the common steps of `SKILL.md` first.
 
@@ -56,16 +57,21 @@ What it leaves to you:
   The renderer drops line breaks inside a note and does not process `[-]` there,
   so a wrapped footnote would lose its word spaces on the site.
 - Table cells stay on one line.
-- When the print breaks a line where the transcription lacks a space (`локтя,так`),
-  the break can not be placed without changing the text.
-  Leave the place unbroken, report it, and break it only when the user agrees to the change.
+- When the print breaks a line right after a punctuation mark
+  where the transcription lacks the space (`локтя,так`, `т.д.`),
+  the script can not place the break and lists the place (`falls inside orig word`).
+  Add the missing space to `base.md` and run the alignment again.
+  The space is required there anyway
+  by the `#spaces` section of `docs/bib/transcriptions.md`.
+  Add no other space: the ones missing inside a line stay as they are and go to the report.
 
 ## 4. Validate
 
 All five checks, on the finished file:
 
 - Round trip.
-  Unwrap a copy of the result and compare it with `base.md`:
+  Unwrap a copy of the result and compare it with `base.md`,
+  which carries the spaces added in step 3:
 
   ```
   cp "<wrapped>.md" <workdir>/roundtrip.md
@@ -100,5 +106,7 @@ All five checks, on the finished file:
 
 Do not fix the errors of the transcription that the alignment brought up.
 Wrapping and correcting are separate changes, and only an untouched text passes the round trip.
+The spaces added in step 3 are the exception: list each of them in the report as a finding,
+with `Space added by the wrapping` in the note.
 Report them as step 5 of `references/proofreading.md` tells, in the same format and the same file,
 saying that they come from a single reading and were not looked for on purpose.
